@@ -1,4 +1,9 @@
-# Stan projektu — Generator Pudełek 11.4
+# Stan projektu — Generator Pudełek 11.5
+
+## 11.5 — 2.01.2027
+
+- `dokumentacja_wspolna.py` pomija zespoły bez brył (zmiana także we wzorze w SQ2KRR/standard), a `interfejs/dokumentacja_obudowy.py` bierze rozsunięcie z `Widok3D`.
+- Filtry zdarzeń w `wyglad.py` i `panel_wspolny.py` nie wchodzą same w siebie (zmiana także we wzorach).
 
 ## 11.4 — 2.01.2027
 

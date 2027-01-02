@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/GeneratorPudelek.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Generator Pudełek"></p>
 
-# Generator Pudełek (Enclosure Generator) 11.4
+# Generator Pudełek (Enclosure Generator) 11.5
 
 [Polski](README.md) · **English** · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Choose your components and the add-on builds an enclosure with mounts, openings 
 
 | Version | Status | Requires | Licence |
 |:---:|:---:|:---:|:---:|
-| 11.4 | for testing | FreeCAD 1.1+ | [MIT](LICENSE) |
+| 11.5 | for testing | FreeCAD 1.1+ | [MIT](LICENSE) |
 
-### [⬇ Download version 11.4](https://github.com/SQ2KRR/GeneratorPudelek/raw/main/wydania/GeneratorPudelek-11.4.zip)
+### [⬇ Download version 11.5](https://github.com/SQ2KRR/GeneratorPudelek/raw/main/wydania/GeneratorPudelek-11.5.zip)
 
 <table>
 <tr>
@@ -75,7 +75,7 @@ Choose your components and the add-on builds an enclosure with mounts, openings 
 
 - Nobody has printed the battery bay or the flat radio yet. Fit a fuse right after the contacts and a cut-off at about 15 V, because the battery may have no protection of its own. Nobody has printed the Joker SDR enclosures either, and the Mini and Mikro board sizes are assumed.
 - The RTK receiver prototype works, but its sealing has not been tested and it has no confirmed IP rating.
-- Most library dimensions come from datasheets or photos, or are typical values. Measure your board before printing. Version 11.4 has not been test-printed. Load-test the carrying bail of the radio before you carry the radio by it.
+- Most library dimensions come from datasheets or photos, or are typical values. Measure your board before printing. Version 11.5 has not been test-printed. Load-test the carrying bail of the radio before you carry the radio by it.
 
 ## Documentation
 

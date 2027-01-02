@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 11.5 — 2.01.2027
+
+- **Dokumentacja obudów Jokera działa.** Zatrzymywała się na błędzie „Cannot determine diagonal length of invalid bounding box”, bo tabliczka na logo nie ma w podglądzie własnej bryły.
+- **Czytelniejszy widok rozstrzelony w dokumentacji:** części rozsuwają się tak jak w widoku **Rozłożona**, zamiast w jednym długim rzędzie.
+- Dwa takie same gniazda mają w wykazie dobrą nazwę. Wcześniej drugie „Jack 3,5” nazywało się „Jack 3,001”.
+- Zamknięcie dokumentu z obudową nie zgłasza już błędów.
+
 ## 11.4 — 2.01.2027
 
 - **Naprawione zamykanie się FreeCAD przy obudowach Jokera.** Tabliczka na logo nie ma w podglądzie własnej bryły i dostawała pustą listę kolorów. FreeCAD 26.3 z Flatpaka kończył wtedy pracę bez ostrzeżenia. Inne obudowy tego elementu nie używały.
@@ -193,6 +200,13 @@ Panel ustawień otwiera się w czytelnym rozmiarze i zachowuje poprawkę katalog
 ## Wcześniejsze wydania
 
 # Historia zmian
+
+## 11.5 — 2.01.2027
+
+- **Dokumentacja obudów Jokera działa.** Zatrzymywała się na błędzie „Cannot determine diagonal length of invalid bounding box”, bo tabliczka na logo nie ma w podglądzie własnej bryły.
+- **Czytelniejszy widok rozstrzelony w dokumentacji:** części rozsuwają się tak jak w widoku **Rozłożona**, zamiast w jednym długim rzędzie.
+- Dwa takie same gniazda mają w wykazie dobrą nazwę. Wcześniej drugie „Jack 3,5” nazywało się „Jack 3,001”.
+- Zamknięcie dokumentu z obudową nie zgłasza już błędów.
 
 ## 11.4 — 2.01.2027
 

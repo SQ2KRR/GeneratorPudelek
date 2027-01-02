@@ -331,6 +331,8 @@ class Studio(QtCore.QObject):
 
     def slotDeletedDocument(self, doc):
         if doc == self.sesja.doc:
+            # Zmiana karty przychodzi jeszcze przed zamknięciem edytora, a wtedy dokumentu już nie ma.
+            self.sesja.doc = None
             QtCore.QTimer.singleShot(0, self.zamknij)
 
     def slotCreatedDocument(self, doc):

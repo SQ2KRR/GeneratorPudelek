@@ -1,6 +1,6 @@
-# Generator Pudełek 11.4
+# Generator Pudełek 11.5
 
-**Nowość 11.4:** obudowy Jokera nie zamykają już FreeCAD z Flatpaka. **Od 11.3:** wybór drukarki; od jej pola druku zależy, na ile kawałków dzieli się szeroka obudowa. **Od 11.2:** płaskie, wzmocnione obudowy do transceivera Joker SDR z każdym ekranem od 1,14 do 7 cali, także do wersji Mini i Mikro. **Od 11.0:** dzielenie szerokich obudów na stół 256 mm. Opis: [Joker SDR](dokumentacja/JOKER_SDR.md).
+**Nowość 11.5:** działa dokumentacja obudów Jokera, a widok rozstrzelony jest czytelniejszy. **Od 11.4:** obudowy Jokera nie zamykają już FreeCAD z Flatpaka. **Od 11.3:** wybór drukarki; od jej pola druku zależy, na ile kawałków dzieli się szeroka obudowa. **Od 11.2:** płaskie, wzmocnione obudowy do transceivera Joker SDR z każdym ekranem od 1,14 do 7 cali, także do wersji Mini i Mikro. **Od 11.0:** dzielenie szerokich obudów na stół 256 mm. Opis: [Joker SDR](dokumentacja/JOKER_SDR.md).
 
 **Od 9.0:** akumulator DeWalt albo Parkside na plecach pudełka, zlicowany ze ściankami, i trzy gotowe obudowy z akumulatorem. Opis: [akumulator z tyłu](dokumentacja/AKUMULATOR.md).
 

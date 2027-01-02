@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/GeneratorPudelek.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Generator Pudełek"></p>
 
-# Generator Pudełek (Enclosure Generator) 11.4
+# Generator Pudełek (Enclosure Generator) 11.5
 
 **Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Wybierasz podzespoły, a dodatek buduje obudowę z mocowaniami, otworami i uszcz
 
 | Wersja | Stan | Wymagania | Licencja |
 |:---:|:---:|:---:|:---:|
-| 11.4 | do prób | FreeCAD 1.1+ | [MIT](LICENSE) |
+| 11.5 | do prób | FreeCAD 1.1+ | [MIT](LICENSE) |
 
-### [⬇ Pobierz wersję 11.4](https://github.com/SQ2KRR/GeneratorPudelek/raw/main/wydania/GeneratorPudelek-11.4.zip)
+### [⬇ Pobierz wersję 11.5](https://github.com/SQ2KRR/GeneratorPudelek/raw/main/wydania/GeneratorPudelek-11.5.zip)
 
 <table>
 <tr>
@@ -75,7 +75,7 @@ Wybierasz podzespoły, a dodatek buduje obudowę z mocowaniami, otworami i uszcz
 
 - Komory na akumulator ani płaskiej radiostacji nikt jeszcze nie wydrukował. Daj bezpiecznik tuż za stykami i odcięcie przy ok. 15 V, bo akumulator może nie mieć własnego zabezpieczenia. Obudów do Joker SDR też nikt nie wydrukował, a wymiary płytek Mini i Mikro są założone.
 - Prototyp odbiornika RTK działa, ale jego szczelności nie sprawdzono i nie ma potwierdzonej klasy IP.
-- Większość wymiarów z biblioteki pochodzi z kart, zdjęć albo jest typowa. Przed drukiem zmierz swoją płytkę. Wersji 11.4 nie drukowano. Pałąk radiostacji obciąż na próbę, zanim zaczniesz ją za niego nosić.
+- Większość wymiarów z biblioteki pochodzi z kart, zdjęć albo jest typowa. Przed drukiem zmierz swoją płytkę. Wersji 11.5 nie drukowano. Pałąk radiostacji obciąż na próbę, zanim zaczniesz ją za niego nosić.
 
 ## Dokumentacja
 

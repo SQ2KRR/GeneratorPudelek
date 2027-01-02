@@ -104,5 +104,18 @@ class DokumentacjaObudowy(unittest.TestCase):
             self.assertGreater(os.path.getsize(plik), 20000)
 
 
+@unittest.skipUnless(OKNO, "Wymaga FreeCAD z oknem")
+class DokumentacjaJokera(unittest.TestCase):
+    def test_tabliczka_bez_bryly_nie_zatrzymuje_rysunku(self):
+        from enclosure_studio.rdzen import radio_gotowe
+        st = studio.biezace() or studio.otworz()
+        st._zacznij(radio_gotowe.nowa("joker_mikro", st.sesja.biblioteka, st.sesja.nowy_projekt()))
+        self.assertTrue(st.zastosuj())
+        d = dokument(st.sesja)
+        self.assertTrue(all(c.bryla.BoundBox.isValid() for c in d.czesci))
+        self.assertTrue(all(c.przesuniecie is not None for c in d.czesci))
+        self.assertTrue(all(v.Length < 2000 for v in dokumentacja_wspolna.rozsuniecia(d.czesci)))
+
+
 if __name__ == "__main__":
     unittest.main()

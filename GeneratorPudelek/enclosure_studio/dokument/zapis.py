@@ -137,9 +137,12 @@ def _nazwy_podgladow(projekt):
 
 def _nazwij(dane, projekt):
     """Na samym końcu: ubieranie obiektu w FreeCAD 1.1 zapamiętuje jego etykietę drugi raz i następna taka sama część dostałaby dopisek „001”."""
-    podpisy = _nazwy_podgladow(projekt)
+    podpisy, ile = _nazwy_podgladow(projekt), {}
     for o in czesci(dane) + faktury(dane) + podglady(dane):
         nazwa = podpisy.get(o.Klucz) or zs.nazwa_czesci(o.Klucz, projekt) + (T(" z fakturą") if isinstance(o.Proxy, obiekty.FakturaCzesci) else "")
+        ile[nazwa] = ile.get(nazwa, 0) + 1
+        if nazwa[-1:].isdigit() and ile[nazwa] > 1:
+            nazwa += f" {ile[nazwa]}"      # FreeCAD sam podniósłby ostatnią liczbę i z drugiego gniazda „Jack 3,5” zrobił „Jack 3,001”
         if o.Label != nazwa and not (o.Label.startswith(nazwa) and o.Label[len(nazwa):].isdigit()):      # trzy takie same potencjometry FreeCAD numeruje sam
             o.Label = nazwa
 

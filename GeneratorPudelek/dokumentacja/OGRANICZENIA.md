@@ -1,6 +1,6 @@
 # Zakres i ograniczenia wersji 11.0
 
-**11.4:** zamykanie się FreeCAD przy Jokerze naprawiono na podstawie śladu z komputera użytkownika (Flatpak 26.3); w samym Flatpaku poprawki jeszcze nie uruchomiono.
+**11.4:** zamykanie się FreeCAD przy Jokerze naprawiono na podstawie śladu z komputera użytkownika (Flatpak 26.3); Joker przelicza się tam od 11.4.
 
 **11.3:** pola druku pochodzą z danych producentów i recenzji. Profilu nie da się podzielić na długość, więc drukarka niższa niż ok. 250 mm nie wydrukuje pełnych Jokerów.
 
@@ -12,7 +12,7 @@
 
 **8.1:** przeciąganie gałek i trzymanie wymiarów sprawdzono w FreeCAD 1.1.3 na Linuksie, w oknie na wirtualnym ekranie, z myszą sterowaną przez program. Gałka luzem stoi czołem w tę samą stronę co gałki na obudowie i nie da się jej obrócić. Gałkę, która siedzi na osi, przeciągniesz tylko w widoku 3D; na planszy służy do tego przycisk **Zdejmij**. Przeciąganie nie działa w widoku **Rozłożona**, bo osie nie są tam na swoich miejscach.
 
-**8.0:** obudowy, radiostacje i gałki są takie same jak w 7.0. Nowy panel i dokumentację sprawdzono w FreeCAD 26.3 na Linuksie, w oknie na wirtualnym ekranie; nie sprawdzono ich w FreeCAD 1.1.3, w Windows ani we Flatpaku. Rysunki w dokumentacji pochodzą z modelu CAD i nie są zdjęciami. Widok rozstrzelony w dokumentacji rozsuwa części wzdłuż jednej osi i jest prostszy niż widok **Rozłożona** z panelu.
+**8.0:** obudowy, radiostacje i gałki są takie same jak w 7.0. Nowy panel i dokumentację sprawdzono w FreeCAD 26.3 na Linuksie, w oknie na wirtualnym ekranie; nie sprawdzono ich w FreeCAD 1.1.3, w Windows ani we Flatpaku. Rysunki w dokumentacji pochodzą z modelu CAD i nie są zdjęciami.
 
 **7.0:** żadnej gotowej radiostacji, gałki z gumą, obejmy ani pałąka z trzech części nie wydrukowano ani nie złożono; sprawdzono je tylko w programie. Zestawy z wentylatorami nie są szczelne. Wzór na ściance i bieżnik opony są w plikach 3MF i STL, a w STEP te części są gładkie. Czoło, otwór i rozstaw szpilek miernika 64×56 pochodzą z opisów sklepowych, a położenie szpilek w pionie jest założeniem. Zestawy XL i XXL liczą się kilka minut i potrzebują ok. 3 GB wolnej pamięci.
 

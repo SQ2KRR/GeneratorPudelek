@@ -9,6 +9,7 @@ from ..bryly import zespol as zs
 from ..dokument import zapis
 from ..rdzen import montaz, walidacja
 from ..rdzen import projekt as pr
+from .widok_3d import Widok3D
 from enclosure_studio import dokumentacja_wspolna as wspolna
 from enclosure_studio.jezyk import T
 
@@ -17,16 +18,21 @@ MATERIALY = {"TPU": T("TPU"), "przezroczysty": T("filament przezroczysty"), "szt
 POZIOMY = (walidacja.BLAD, walidacja.OSTRZEZENIE)
 
 
-def _czesci(dane):
+def _czesci(dane, plan):
+    """Części rozsuwają się tak samo jak w widoku „Rozłożona”: panele w swoje strony, a nie wszystko w jednym długim rzędzie."""
+    widok = Widok3D()
+    ruch = widok.przesuniecia(plan, widok.obiekty(dane.Document))
     drukowane = []
     for obiekt in zapis.czesci(dane):
-        czesc, = wspolna.czesci_z_obiektow([obiekt], tylko_widoczne=False, material=MATERIALY[zs.material(obiekt.Klucz)])
+        czesc, = wspolna.czesci_z_obiektow([obiekt], tylko_widoczne=False, material=MATERIALY[zs.material(obiekt.Klucz)], przesuniecie=ruch.get(obiekt.Klucz))
         drukowane.append(czesc)
     # Płytki i moduły są w dokumencie uproszczonymi modelami: pokazują, co i gdzie siedzi w środku, ale ich nie drukujemy.
     # Przewody (klucz „p…”) pomijamy: w wykazie byłyby sześcioma pozycjami bez wymiaru, a ich podłączenie opisują kroki montażu.
     moduly = [o for o in zapis.podglady(dane) if not o.Klucz.startswith("p")]
-    podzespoly = wspolna.czesci_z_obiektow(moduly, tylko_widoczne=False, pochodzenie="istniejaca")
-    return drukowane + podzespoly
+    grupy = {}
+    for o in moduly:
+        grupy.setdefault(ruch.get(o.Klucz), []).append(o)      # takie same moduły łączą się w jedną pozycję tylko wtedy, gdy jadą razem
+    return drukowane + [c for przesuniecie, razem in grupy.items() for c in wspolna.czesci_z_obiektow(razem, tylko_widoczne=False, pochodzenie="istniejaca", przesuniecie=przesuniecie)]
 
 
 def _ustawienia(projekt, plan):
@@ -62,6 +68,6 @@ def dokument(sesja):
     uwagi = [u.tresc for u in zespol.raport.uwagi if u.poziom in POZIOMY]
     uwagi += [*projekt.get("uwagi", []), T("Szczelność nie była badana; projekt nie ma nadanego stopnia ochrony IP.")]
     return wspolna.Dokument(
-        tytul=projekt["nazwa"], podtytul=f"{NAZWA} {WERSJA}", czesci=_czesci(dane), parametry=_ustawienia(projekt, plan), kroki=kroki,
+        tytul=projekt["nazwa"], podtytul=f"{NAZWA} {WERSJA}", czesci=_czesci(dane, plan), parametry=_ustawienia(projekt, plan), kroki=kroki,
         uzytkowanie=[T("Demontaż przebiega w odwrotnej kolejności niż montaż.")] if kroki else [],
         tabele=[(T("Wkręty i materiały do kupienia"), (T("Element"), T("Szt."), T("Rodzaj")), zakupy)] if zakupy else [], uwagi=uwagi)
