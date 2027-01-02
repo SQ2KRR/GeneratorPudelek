@@ -3,7 +3,7 @@
 
 # Generator Pudełek (Enclosure Generator) 11.5
 
-**Polski** · [English](README.en.md) · [Русский](README.ru.md)
+**Polski** · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md)
 
 **Obudowy elektroniki do druku 3D, zaprojektowane wokół Twoich płytek.**
 

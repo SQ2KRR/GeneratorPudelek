@@ -3,7 +3,7 @@
 
 # Generator Pudełek (Генератор корпусов) 11.5
 
-[Polski](README.md) · [English](README.en.md) · **Русский**
+[Polski](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский**
 
 **Корпуса для электроники под 3D-печать, спроектированные вокруг ваших плат.**
 
