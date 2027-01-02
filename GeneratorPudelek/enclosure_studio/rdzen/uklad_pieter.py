@@ -58,7 +58,7 @@ def ustaw_rzad(projekt, nr, kierunek="przod"):
             dostosuj(projekt, e)
             skieruj(projekt, e, kierunek)
             ruchome.append(e)
-    stale = [_granice(projekt, e) for e in pietra.elementy(projekt, nr) if e not in ruchome]
+    stale = [granice(projekt, e) for e in pietra.elementy(projekt, nr) if e not in ruchome]
     z_boku = [e for e in ruchome if bok[0] == "x" and _strona(projekt, e) == bok]
     kursor = max([g[0][1] + ODSTEP for g in stale], default=0.0)
     for e in ruchome:
@@ -67,7 +67,7 @@ def ustaw_rzad(projekt, nr, kierunek="przod"):
     if bok == "y+":
         _wyrownaj(projekt, [e for e in ruchome if _strona(projekt, e) == bok], pietra.elementy(projekt, nr), bok)
     if z_boku:
-        w_glab = max([_granice(projekt, e)[1][1] + ODSTEP for e in pietra.elementy(projekt, nr) if e not in z_boku], default=0.0)
+        w_glab = max([granice(projekt, e)[1][1] + ODSTEP for e in pietra.elementy(projekt, nr) if e not in z_boku], default=0.0)
         for e in z_boku:
             w_glab = _na_kursor(projekt, e, w_glab, 1)
         _wyrownaj(projekt, z_boku, pietra.elementy(projekt, nr), bok)
@@ -89,7 +89,7 @@ def _strona(projekt, e):
 def _wyrownaj(projekt, elementy, wszystkie, bok):
     """Dosuwa złącza do wspólnej ścianki, wyznaczonej przez to, co sięga najdalej w jej stronę."""
     os, strona = (0, 1)["xy".index(bok[0])], 1 if bok[1] == "+" else 0
-    skrajne = [_granice(projekt, e)[os][strona] + (LUZ_SCIANKI if strona else -LUZ_SCIANKI) for e in wszystkie]
+    skrajne = [granice(projekt, e)[os][strona] + (LUZ_SCIANKI if strona else -LUZ_SCIANKI) for e in wszystkie]
     cel = (max if strona else min)(skrajne)
     lokalny = (cel, 0.0, 0.0) if os == 0 else (0.0, cel, 0.0)
     v = pietra.obrot(projekt).wektor(lokalny)
@@ -200,17 +200,17 @@ def _bez_pokrywy(e):
     return e if e["montaz"] != "pokrywa" else {**e, "montaz": "dno"}
 
 
-def _granice(projekt, e):
+def granice(projekt, e):
     """Zakres elementu w układzie szafki, razem z miejscem na przewody."""
     v, u = pietra.obrot(projekt), umiesc(projekt, _bez_pokrywy(e))
     # W radiostacji gniazda płytek nie przechodzą przez żadną ściankę, więc zajmują miejsce na szufladzie jak reszta płytki.
-    bryly = u.bryly if projekt["parametry"]["ksztalt"] == "radiowa" else u.wewnetrzne()
+    bryly = u.bryly if projekt["parametry"]["ksztalt"] == "radiowa" else u.wewnetrzne() or u.bryly      # tabliczka leży cała na zewnątrz
     naroza = [v.odwrotnie(n) for b in bryly for n in b.naroza()]
     return [(min(n[i] for n in naroza), max(n[i] for n in naroza)) for i in range(2)]
 
 
 def _zakres(projekt, e):
-    return _granice(projekt, e)[0]
+    return granice(projekt, e)[0]
 
 
 def _przesun(projekt, e, dx, dy):
@@ -220,7 +220,7 @@ def _przesun(projekt, e, dx, dy):
 
 def _na_kursor(projekt, e, kursor, os=0):
     """Stawia element brzegiem na kursorze, wzdłuż czoła albo w głąb, i zwraca następne wolne miejsce."""
-    od, do = _granice(projekt, e)[os]
+    od, do = granice(projekt, e)[os]
     _przesun(projekt, e, *((kursor - od, 0.0) if os == 0 else (0.0, kursor - od)))
     return kursor + do - od + ODSTEP
 
@@ -228,7 +228,7 @@ def _na_kursor(projekt, e, kursor, os=0):
 def _do_czola(projekt, e, lico):
     """Element bez złącza na czole staje tuż za nim, z luzem płytki."""
     zwrot = -1.0 if projekt["parametry"]["szafka_przod"][1] == "+" else 1.0
-    _przesun(projekt, e, 0.0, zwrot * lico + projekt["parametry"]["luz_plytki"] - _granice(projekt, e)[1][0])
+    _przesun(projekt, e, 0.0, zwrot * lico + projekt["parametry"]["luz_plytki"] - granice(projekt, e)[1][0])
 
 
 def dobierz_czolo(projekt, nr):

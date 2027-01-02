@@ -4,7 +4,7 @@ import os
 
 from ..dokument import eksport, srodowisko
 from ..rdzen import biblioteka as bib
-from ..rdzen import bieznik, galka, galki, gniazdo_anteny, klapka, kratka, mocowania, na_wprost, obejma, pietra, projekt as pr, przewody, przycisk, uklad_pieter, uklad_radia, uszczelka_zlacza, uszczelki_otworow, zasilanie, zlacze_studio
+from ..rdzen import bieznik, galka, galki, gniazdo_anteny, klapka, kratka, mocowania, na_wprost, obejma, pietra, projekt as pr, przewody, przycisk, uklad_pieter, tabliczka, uklad_radia, uszczelka_zlacza, uszczelki_otworow, zasilanie, zlacze_studio
 from ..rdzen.podpowiedzi import tekst as podp
 from ..rdzen.rura_wnetrze import NIEDOSTEPNE
 from ..rdzen.przestrzen import NAZWY_POSTAW, NAZWY_SCIAN
@@ -288,6 +288,7 @@ class PanelElementu(QtWidgets.QWidget):
                 self.tresc.addWidget(SekcjaDiod(self.sesja, self.styl, e, diody, self.osobne_diody, self.zbuduj))
         self._galka(e, d)
         self._kratka(e, d)
+        self._tabliczka(e, d)
         if self.sesja.pietrowa:
             self._do_innej_szuflady(e)
         self._wymiary(e, d)
@@ -512,6 +513,15 @@ class PanelElementu(QtWidgets.QWidget):
         oprawa = Lista(kratka.OPRAWY, ust.get("oprawa", "brak"))
         oprawa.wybrano.connect(lambda v: zmien(oprawa=v))
         self.tresc.addWidget(Sekcja(T("Kratka")).dodaj(wiersz(T("Otwory"), wzor, "kratka_wzor"), wiersz(T("Oprawa"), oprawa, "kratka_oprawa")))
+
+    def _tabliczka(self, e, d):
+        """Tekst na tabliczce z logo; jej rozmiar wybiera się z listy odmian elementu."""
+        z = next((q["id"] for q in d.get("zlacza", []) if q["rodzaj"] == tabliczka.RODZAJ), None)
+        if z is None:
+            return
+        pole = dymek(QtWidgets.QLineEdit(e["zlacza"].get(z, {}).get("tekst", "")), podp("tabliczka_tekst"))
+        pole.editingFinished.connect(lambda: self.sesja.zmien(lambda _: e["zlacza"].setdefault(z, {}).update(tekst=pole.text().strip())) if pole.text().strip() != e["zlacza"].get(z, {}).get("tekst", "") else None)
+        self.tresc.addWidget(Sekcja(T("Tabliczka")).dodaj(wiersz(T("Napis"), pole, "tabliczka_tekst")))
 
     def _szybkie_zmiany_galki(self, e, u):
         """Guma, obejma i światło bez otwierania generatora; gałka zachowuje swoją wielkość."""

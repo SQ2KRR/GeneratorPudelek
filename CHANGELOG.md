@@ -1,5 +1,50 @@
 # Historia zmian
 
+## 11.4 — 2.01.2027
+
+- **Naprawione zamykanie się FreeCAD przy obudowach Jokera.** Tabliczka na logo nie ma w podglądzie własnej bryły i dostawała pustą listę kolorów. FreeCAD 26.3 z Flatpaka kończył wtedy pracę bez ostrzeżenia. Inne obudowy tego elementu nie używały.
+- Akumulator Parkside w podglądzie ma teraz kolor na każdej ścianie.
+- Ślad po awarii działa także we Flatpaku i zamiast kilkuset podobnych wierszy pokazuje ostatni.
+
+## 11.3 — 2.01.2027
+
+- **Twoja drukarka:** w oknie Jokera i w ustawieniach radiostacji wybierasz drukarkę albo wpisujesz własne pole druku. Od niego zależy, czy części idą w całości, w dwóch czy w trzech kawałkach. Wybór zostaje na następne projekty.
+- Gdy czegoś nie da się podzielić albo profil jest za wysoki, program mówi to przed liczeniem. Raport z eksportu podaje wymiary każdego pliku i czy mieści się na stole.
+- **Krótsze przestoje przy przeliczaniu:** kontrola zderzeń zatrzymywała okno na ok. 30 sekund, a system mógł uznać FreeCAD za zawieszony. Teraz okno odświeża się po każdej sprawdzonej parze części.
+- **Ślad po awarii:** gdy FreeCAD zamknie się w trakcie liczenia, przy następnym uruchomieniu panel pokaże ostatni krok, przywróci projekt i skopiuje opis do zgłoszenia. Projekt można też przywrócić bez wzorów ścianek.
+- Niczego nie wydrukowano.
+
+## 11.2 — 2.01.2027
+
+- **Joker na oba małe ekrany:** 1,9 cala z płytką LILYGO albo z modułem WROOM oraz 1,14 cala. Ekranu 1,14 cala program autorów nie obsługuje, więc jest tylko do własnego oprogramowania.
+- **Sześć albo dziewięć przycisków** przy małym ekranie.
+- **Joker Mini i Mikro:** dwie małe obudowy na dwie płytki, w jednym kawałku druku. Autorzy nie podają wymiarów tych płytek, więc są założone; po wpisaniu swoich obudowa się dopasuje.
+- Zestaw z dwoma ekranami naraz zniknął z obrazków. Układ został na liście ekranów jako propozycja.
+- Niczego nie wydrukowano.
+
+## 11.1 — 2.01.2027
+
+- **Joker z każdym ekranem:** oprócz 7 cali także 5 i 4,3 cala z dotykiem oraz 1,9 cala z pierwszej wersji, z dziewięcioma przyciskami jak na panelu autorów. Jest też propozycja z dwoma małymi ekranami i rzędem ośmiu przycisków.
+- **Cztery nowe zestawy**, razem osiem. Z mniejszym ekranem korpus ma 124 mm wysokości zamiast 144 mm.
+- **Bez rączki na górze.** Joker z dużym głośnikiem i zestaw Retro mają teraz obracany pałąk. Starszy projekt z taką rączką otworzy się bez zmian.
+- Poprawka: skośna spoina dzielonego frontu mogła odciąć końce słupków ekranu. Omija je teraz także w innych szerokich radiostacjach.
+- Nowe elementy w bibliotece: ekrany Jokera 5 i 4,3 cala oraz płytka Display z ekranem 1,9 cala.
+- Nowy wspólny moduł języka, przygotowany na niemiecki i francuski. Tłumaczeń na te języki jeszcze nie ma, więc nie widać ich w menu.
+- Nowych zestawów nie wydrukowano.
+
+## 11.0 — 2.01.2027
+
+- **Obudowa do Joker SDR**, polskiego transceivera SP9DK i SP9LVZ z ekranem 7 cali. Pod przyciskiem **Joker SDR** są cztery zestawy i osiem wyborów: zasilanie, głośnik, ścianki, ochrona przodu, uchwyt, liczba płytek, słupki i kolory. Opis: [Joker SDR](GeneratorPudelek/dokumentacja/JOKER_SDR.md).
+- **Płasko i szeroko:** głośnik 77 albo 102 mm z lewej strony ekranu, gałka z prawej, korpus 144 mm wysokości razem z kołnierzami. Jest też wersja wąska na jeden kawałek druku.
+- **Dzielenie na stół 256 mm.** Profil i szufladę skręcasz śrubami M3×10 w grzbiecie, a panele kleisz na skos. Działa też w biurkowej, XL i XXL, po zaznaczeniu **Dziel szeroką obudowę na stół 256 mm**.
+- **Tabliczka na logo:** osobna część na dowolnej ściance, z napisem albo gładka. Nie przebija obudowy.
+- **Ekran dotykowy bez szybki:** uszczelka TPU leży wprost na szkle, a brzeg okna jest ścięty.
+- **Płytki na metalowych słupkach:** nowe mocowanie śrubami od spodu, a w bibliotece wieże z 1–4 płytek Jokera.
+- Głośniki 92 i 102 mm oraz przelotowe gniazdo USB Ø22 w bibliotece. Nowy zestaw kolorów: czarny z fioletem.
+- Poprawka: radiostacja z gładkim kołnierzem i wybranymi żebrami wychodziła bez żeber.
+- Poprawka: cztery nóżki i podkładki szerokiej obudowy zapisywały się rozrzucone dalej, niż sięga stół.
+- Projektu zapisanego w 11.0 starsza wersja nie otworzy. Niczego nie wydrukowano.
+
 ## 10.0 — 1.01.2027
 
 - **Płaskie radiostacje z akumulatorem w tylnym narożu**, według odręcznego szkicu. Akumulator leży na boku i kończy się równo z bokiem, górą i tyłem. Obok stoi skrzynka tylna na gniazda i radiator, o tym samym obrysie.
@@ -148,6 +193,20 @@ Panel ustawień otwiera się w czytelnym rozmiarze i zachowuje poprawkę katalog
 ## Wcześniejsze wydania
 
 # Historia zmian
+
+## 11.4 — 2.01.2027
+
+- **Naprawione zamykanie się FreeCAD przy obudowach Jokera.** Tabliczka na logo nie ma w podglądzie własnej bryły i dostawała pustą listę kolorów. FreeCAD 26.3 z Flatpaka kończył wtedy pracę bez ostrzeżenia. Inne obudowy tego elementu nie używały.
+- Akumulator Parkside w podglądzie ma teraz kolor na każdej ścianie.
+- Ślad po awarii działa także we Flatpaku i zamiast kilkuset podobnych wierszy pokazuje ostatni.
+
+## 11.3 — 2.01.2027
+
+- **Twoja drukarka:** w oknie Jokera i w ustawieniach radiostacji wybierasz drukarkę albo wpisujesz własne pole druku. Od niego zależy, czy części idą w całości, w dwóch czy w trzech kawałkach. Wybór zostaje na następne projekty.
+- Gdy czegoś nie da się podzielić albo profil jest za wysoki, program mówi to przed liczeniem. Raport z eksportu podaje wymiary każdego pliku i czy mieści się na stole.
+- **Krótsze przestoje przy przeliczaniu:** kontrola zderzeń zatrzymywała okno na ok. 30 sekund, a system mógł uznać FreeCAD za zawieszony. Teraz okno odświeża się po każdej sprawdzonej parze części.
+- **Ślad po awarii:** gdy FreeCAD zamknie się w trakcie liczenia, przy następnym uruchomieniu panel pokaże ostatni krok, przywróci projekt i skopiuje opis do zgłoszenia. Projekt można też przywrócić bez wzorów ścianek.
+- Niczego nie wydrukowano.
 
 ## 0.6.1 — 26.12.2026
 

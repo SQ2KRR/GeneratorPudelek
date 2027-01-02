@@ -1,10 +1,11 @@
 """Ustawienia radiostacji, wspólne dla trybu prostego i zaawansowanego."""
 
-from ..rdzen import biblioteka as bib, pietra, radio_dodatki, radio_tloczenia, radio_uchwyty, szuflada, uklad_radia
+from ..rdzen import biblioteka as bib, drukarka, pietra, radio_dodatki, radio_tloczenia, radio_uchwyty, szuflada, uklad_radia
 from ..rdzen.podpowiedzi import NAZWY, tekst as podp
 from .kontrolki import Komunikat, Lista, Sekcja, etykieta, guzik, oproznij, pion, pl, poziom
 from .panel_diod import wiersz
 from .panel_szafki import UstawieniaSzuflad, wybor_liczby
+from .pole_drukarki import PoleDrukarki
 from .qt import QtWidgets
 from enclosure_studio.jezyk import T
 
@@ -90,10 +91,12 @@ class UstawieniaRadia(QtWidgets.QWidget):
         super().__init__()
         self.strona, self.sesja, self.pelne = strona, strona.sesja, pelne
         self.liczba, self.wynik, self.ile = wybor_liczby(strona), pion(odstep=4), _ile_otworow(strona)
+        self.drukarka = PoleDrukarki(strona.styl, strona.p)
+        self.drukarka.zmieniono.connect(lambda nowe: self.sesja.zmien(lambda p: p["parametry"].update(nowe)))
         uklad = pion(etykieta(T("Przód to ekran i pokrętła, tył to anteny i zasilanie. Ścianki wybierasz nad planszą."), "trzeci", True),
-                     etykieta(T("Szuflady w środku"), "drugi"), self.liczba, strona.pstryczek("radio_samouklad", T("Układaj wszystko sam po każdej zmianie")), *rozklad(self.sesja),
+                     etykieta(T("Szuflady w środku"), "drugi"), self.liczba, strona.pstryczek("radio_samouklad", T("Układaj wszystko sam po każdej zmianie")), wiersz(T("Twoja drukarka"), self.drukarka, "drukarka"), strona.pstryczek("radio_podzial", T("Dziel szeroką obudowę na kawałki")), *rozklad(self.sesja),
                      wiersz(T("Pod spodem"), strona.lista("radio_podpora", radio_dodatki.PODPORY), "radio_podpora"),
-                     wiersz(T("Uchwyt do noszenia"), _z_uchwytem(strona, "radio_uchwyt", radio_uchwyty.UCHWYTY), "radio_uchwyt"), odstep=6)
+                     wiersz(T("Uchwyt do noszenia"), _z_uchwytem(strona, "radio_uchwyt", radio_uchwyty.W_LISCIE), "radio_uchwyt"), odstep=6)
         self.przy_palaku = _pasek(wiersz(T("Pokaż pałąk"), strona.lista("radio_palak_pozycja", radio_uchwyty.POZYCJE), "radio_palak_pozycja"))
         self.przy_dwoch = _pasek(wiersz(T("Ile otworów"), self.ile, "radio_boki_ile"))
         self.przy_otworach = _pasek(wiersz(T("Gwint"), strona.lista("radio_boki_sposob", radio_dodatki.SPOSOBY), "radio_boki_sposob"), self.przy_dwoch)
@@ -116,10 +119,15 @@ class UstawieniaRadia(QtWidgets.QWidget):
         self.setVisible(self.sesja.radiowa)
         self.liczba.ustaw(str(pietra.ile(self.sesja.projekt)))
         self.ile.ustaw(str(p["radio_boki_ile"]))
+        self.drukarka.ustaw(p)
         self.glosnik.odswiez()
         self.wentylatory.odswiez()
         self.przewiew.setVisible(not p["uszczelnienie"] and (p["radio_wentylacja"] != "brak" or self.wentylatory.wybor.currentData() != "0"))
         self.przy_otworach.setVisible(p["radio_boki"] != "brak")
+        uchwyty = self.strona.wybory["radio_uchwyt"]
+        if uchwyty.findData(p["radio_uchwyt"]) < 0:
+            uchwyty.addItem(radio_uchwyty.UCHWYTY[p["radio_uchwyt"]], p["radio_uchwyt"])      # starszy projekt pokazuje swoją rączkę na górze
+        uchwyty.ustaw(p["radio_uchwyt"])
         self.przy_palaku.setVisible(p["radio_uchwyt"] == "palak")
         self.przy_dwoch.setVisible(p["radio_uchwyt"] != "palak")
         self.przy_tloczeniach.setVisible(p["radio_tloczenia"] != "brak")
@@ -127,7 +135,7 @@ class UstawieniaRadia(QtWidgets.QWidget):
         calosc = self.sesja.calosc
         if calosc and calosc.szafka and calosc.szafka.radio:
             w = calosc.szafka
-            self.wynik.addWidget(Komunikat(self.strona.styl, "informacja", T("Radiostacja {0} mm. Wnętrze profilu ma {1} × {2} × {3} mm.").format(" × ".join(pl(v) for v in calosc.gabaryty), pl(w.w), pl(w.h), pl(w.dl))))
+            self.wynik.addWidget(Komunikat(self.strona.styl, "informacja", T("Radiostacja {0} mm. Wnętrze profilu ma {1} × {2} × {3} mm.").format(" × ".join(pl(v) for v in calosc.gabaryty), pl(w.w), pl(w.h), pl(w.dl)) + (" " + drukarka.opis_podzialu(calosc) if p["radio_podzial"] else "")))
 
 
 class SekcjeRadia:

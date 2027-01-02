@@ -1,4 +1,35 @@
-# Stan projektu — Generator Pudełek 10.0
+# Stan projektu — Generator Pudełek 11.4
+
+## 11.4 — 2.01.2027
+
+- `dokument/obiekty.py`: pusta lista w `DiffuseColor` przerywa FreeCAD z Flatpaka (SIGABRT); `pokoloruj_element` ustawia kolory tylko, gdy jest ich tyle co ścian.
+
+## 11.3 — 2.01.2027
+
+- `rdzen/drukarka.py`: lista drukarek, pole druku, opis podziału i uwagi. `rdzen/dzielenie.py` nie ma już stałego stołu; `wym.spoiny` to krotka cięć profilu.
+- `dokument/dziennik.py`: ślad kroków na dysku, usuwany po zwykłym końcu liczenia.
+- `bryly/zespol.py`: kontrola zderzeń i części dodatkowe są generatorami, żeby okno odświeżało się częściej.
+- Otwarte: połączenie z 10.1 (EU1KY), tłumaczenia de i fr.
+
+## 11.2 — 2.01.2027
+
+**Joker 1,14 cala, Mini i Mikro: niewydrukowane, sprawdzone tylko w programie.** Ponad 560 połączeń nowych opcji dostało w planie układ bez błędów i ostrzeżeń. Wymiary płytek Mini, Mikro i WROOM są założeniem.
+
+## 11.1 — 2.01.2027
+
+**Joker z ekranami 5, 4,3 i 1,9 cala oraz z dwoma małymi: niewydrukowane, sprawdzone tylko w programie.** W FreeCAD 1.1.3 na Linuksie zbudowano wszystkie nowe zestawy bez błędów, a 473 połączenia opcji dostały układ bez błędów i ostrzeżeń o ugięciu.
+
+**Przed publikacją:** połączyć z 10.1 (analizator EU1KY) i dodać niemiecki oraz francuski; wymaga tego konstytucja.
+
+## 11.0 — 2.01.2027
+
+**Obudowa do Joker SDR: niewydrukowana i niezłożona, sprawdzona tylko w programie.**
+
+**Co sprawdzono.** W FreeCAD 1.1.3 na Linuksie zbudowano cztery zestawy. Każda część i każdy kawałek po podziale to jedna poprawna bryła, mieści się na stole 256 mm, a sztywne części się nie przenikają. Siatki ze wzorem są po cięciu zamknięte. 269 połączeń opcji, w większości losowych, dostało układ bez błędów i ostrzeżeń. Cztery zestawy wyeksportowano z paczki do 3MF i STEP; wszystkie siatki są zamknięte. Rozstaw otworów płytek i ekranu oraz okno zgadzają się z plikami autorów. W oknie na wirtualnym ekranie, po polsku, angielsku i rosyjsku, sprawdzono okno wyboru, planszę i przeliczenie.
+
+**Czego nie sprawdzono:** wydruku, sklejania i wytrzymałości spoin, dotyku przy uszczelce, prawdziwego ekranu i płytek, szczelności, chłodzenia, zakłóceń, FreeCAD 26.3, Windows ani Flatpaka.
+
+**Do zmierzenia przed drukiem:** moduł ekranu 7 cali, wysokość wież, wtyki SMA, enkoder i gniazda.
 
 ## 10.0 — 1.01.2027
 

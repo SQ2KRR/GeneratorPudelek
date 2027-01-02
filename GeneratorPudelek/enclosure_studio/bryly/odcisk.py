@@ -3,10 +3,11 @@
 import hashlib
 import json
 
-from .prymitywy import granice
+from .prymitywy import granice, odetchnij
 
 
 def z_bryly(bryla, faktura=None):
+    odetchnij()
     b = granice(bryla)
     punkty = [(v.X - b.XMin, v.Y - b.YMin, v.Z - b.ZMin) for v in bryla.Vertexes]
     # Same położenia nie wykryłyby dwóch otworów odsuniętych symetrycznie, dlatego są tu także kwadraty i iloczyny.

@@ -6,12 +6,14 @@ brył, więc samo wejście do środowiska niczego nikomu nie dokłada do pliku.
 
 import copy
 import os
+from contextlib import contextmanager
 
 import FreeCAD as App
 import FreeCADGui as Gui
 
 from .. import NAZWA, sciezka
-from ..dokument import eksport, obiekty, srodowisko, szablony, zapis
+from ..bryly import prymitywy
+from ..dokument import dziennik, eksport, obiekty, srodowisko, szablony, zapis
 from ..rdzen import aku_gotowe, biblioteka as bib, galki, projekt as pr, radio_gotowe
 from ..rdzen.podpowiedzi import tekst as podp
 from . import okna
@@ -24,6 +26,7 @@ from .okno_pierwsza import OknoPierwszej
 from .okno_planszy import OknoPlanszy
 from .okno_poprawek import OknoPoprawek
 from .okno_akumulatorow import OknoAkumulatorow
+from .okno_jokera import OknoJokera
 from .okno_radiostacji import OknoRadiostacji
 from .okno_uszczelki import OknoUszczelki
 from .panel_boczny import PanelBoczny
@@ -41,6 +44,7 @@ FILTR_PROJEKTU = T("Projekt Generatora Pudełek (*.json)")
 SRODOWISKO = "EnclosureStudioWorkbench"
 RAMKA_OKNA = 12
 CISZA_PRZED_ZACHOWANIEM = 1500      # ms bez zmian, po których niezapisany projekt trafia na dysk
+CO_ILE_ODSWIEZAC = 150           # ms między odświeżeniami okna w trakcie jednego kroku
 _studio = None
 
 
@@ -100,6 +104,24 @@ def opuszczono_srodowisko():
         _studio.pokaz_dok(w_srodowisku=False)
 
 
+@contextmanager
+def _odswieza_okno():
+    """W środku długiego kroku okno się tylko przerysowuje. Kliknięcia czekają do końca kroku, bo zmieniłyby projekt w trakcie liczenia."""
+    zegar = QtCore.QElapsedTimer()
+    zegar.start()
+
+    def odswiez():
+        if zegar.elapsed() > CO_ILE_ODSWIEZAC:
+            QtWidgets.QApplication.processEvents(QtCore.QEventLoop.ExcludeUserInputEvents)
+            zegar.restart()
+
+    prymitywy.oddech[0] = odswiez
+    try:
+        yield
+    finally:
+        prymitywy.oddech[0] = prymitywy._nic
+
+
 # ------------------------------------------------------------------ edytor
 
 class Studio(QtCore.QObject):
@@ -124,7 +146,7 @@ class Studio(QtCore.QObject):
         self.sesja.zmieniono.connect(self.zegar_kopii.start)
         self.sesja.zmieniono.connect(self._przemaluj)
         self.sesja.zastosowano.connect(self._zastosowano)
-        self.panel.sprawdz_wersje() or self._zaproponuj_odzyskanie()
+        self.panel.sprawdz_wersje() or self._powiedz_o_przerwaniu() or self._zaproponuj_odzyskanie()
 
     def _przemaluj(self):
         """Kolor to tylko wygląd, więc widać go w 3D od razu, bez przeliczania brył."""
@@ -363,6 +385,17 @@ class Studio(QtCore.QObject):
         if not self._plansza_aktywna() and not self._w_3d:
             self.obszar.setActiveSubWindow(self.podokno)
 
+    def _powiedz_o_przerwaniu(self):
+        """FreeCAD zniknął w trakcie liczenia: pokazujemy, na czym, i dajemy projekt z powrotem."""
+        slad = dziennik.przerwany()
+        if slad:
+            self.panel.opowiedz_o_przerwaniu(slad, bool(srodowisko.niezapisany()))
+        return bool(slad)
+
+    def odzyskaj_bez_wzorow(self):
+        """Wzory ścianek to najcięższa część modelu; bez nich projekt liczy się na słabszym komputerze."""
+        self._zacznij({**pr.z_json(srodowisko.niezapisany()), "faktury": {}})
+
     def _zaproponuj_odzyskanie(self):
         tekst = srodowisko.niezapisany()
         if not tekst or not self.sesja.pusta:
@@ -402,6 +435,14 @@ class Studio(QtCore.QObject):
         okno = OknoRadiostacji(self.sesja, self.styl, self.panel)
         if okno.exec() and okno.wybrana:
             self.wstaw_radiostacje(okno.wybrana, okno.wyposazenie, okno.scianki.currentData())
+
+    def joker(self):
+        okno = OknoJokera(self.sesja, self.styl, self.panel)
+        if not okno.exec() or okno.projekt is None:
+            return
+        self._zacznij(okno.projekt)
+        self.okno.pokaz_scianke("przod")
+        self.panel.komunikat("gotowe", T("Obudowa do Jokera jest na planszy. Naciśnij „Przelicz bryły”, a potem „Widok 3D”."))
 
     def gotowe_akumulatory(self):
         okno = OknoAkumulatorow(self.sesja, self.styl, self.panel)
@@ -486,13 +527,17 @@ class Studio(QtCore.QObject):
             return False
         self.panel.zajety(True)
         try:
-            for ulamek, opis in self.sesja.kroki_zastosowania():
-                self.panel.pokaz_postep(ulamek, opis)
-                QtWidgets.QApplication.processEvents()
-                if self.panel.przerwane:
-                    if self.zyje():
-                        self.panel.komunikat("ostrzezenie", T("Przerwano. W dokumencie została poprzednia wersja obudowy."))
-                    return False
+            # Projekt ma przetrwać nawet wtedy, gdy liczenie zamknie cały program.
+            self._zachowaj()
+            with dziennik.Dziennik() as slad, _odswieza_okno():
+                for ulamek, opis in self.sesja.kroki_zastosowania():
+                    slad.krok(opis)
+                    self.panel.pokaz_postep(ulamek, opis)
+                    QtWidgets.QApplication.processEvents()
+                    if self.panel.przerwane:
+                        if self.zyje():
+                            self.panel.komunikat("ostrzezenie", T("Przerwano. W dokumencie została poprzednia wersja obudowy."))
+                        return False
         except Exception as blad:  # noqa: BLE001 — każdy błąd geometrii ma trafić do użytkownika, nie zamknąć edytor
             App.Console.PrintError(f"{NAZWA}: {type(blad).__name__}: {blad}\n")
             self.panel.komunikat("blad", T("Nie przeliczono obudowy: {0}. Poprzednia wersja w dokumencie została bez zmian.").format(blad))
@@ -620,6 +665,7 @@ class Studio(QtCore.QObject):
         """Wszystko, co dawniej było ikonami na pasku: (nazwa, podpowiedź, akcja)."""
         return [
             (T("Gotowe radiostacje…"), podp("gotowe_radiostacje"), self.gotowe_radiostacje),
+            (T("Obudowa do Joker SDR…"), podp("joker"), self.joker),
             (T("Gotowe obudowy z akumulatorem…"), podp("gotowe_akumulatory"), self.gotowe_akumulatory),
             (T("Generator gałek…"), podp("generator_galek"), self.galki),
             (T("Rysunek złożeniowy…"), podp("rysunek_zlozeniowy"), self.rysunek_zlozeniowy),

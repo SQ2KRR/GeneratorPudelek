@@ -1,7 +1,7 @@
 {
  "schemat": 2,
  "id": "glosnik_okragly",
- "nazwa": "Głośnik okrągły 28–77 mm",
+ "nazwa": "Głośnik okrągły 28–102 mm",
  "skrot": "Głośnik",
  "kategoria": "Moduły",
  "podgrupa": "Zegar, karta, dźwięk",
@@ -215,6 +215,24 @@
     "ramka_gr": 3.0,
     "wysokosc": 28.0,
     "otwor": 68.0
+   }
+  },
+  {
+   "nazwa": "92 mm",
+   "wymiary": {
+    "srednica": 92.0,
+    "ramka_gr": 3.5,
+    "wysokosc": 32.0,
+    "otwor": 82.0
+   }
+  },
+  {
+   "nazwa": "102 mm",
+   "wymiary": {
+    "srednica": 102.0,
+    "ramka_gr": 4.0,
+    "wysokosc": 36.0,
+    "otwor": 92.0
    }
   }
  ]

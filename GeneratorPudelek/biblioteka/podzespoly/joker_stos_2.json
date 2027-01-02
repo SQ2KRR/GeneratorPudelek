@@ -1,0 +1,320 @@
+{
+ "schemat": 2,
+ "id": "joker_stos_2",
+ "nazwa": "Joker SDR: stos, 2 płytki",
+ "skrot": "Stos Jokera 2",
+ "kategoria": "Moduły",
+ "podgrupa": "Joker SDR",
+ "opis": "2 płytki Jokera 132,6 × 83,3 mm jedna nad drugą, na metalowych słupkach M3. Całość przykręcasz od spodu szuflady.",
+ "wymiary": {
+  "pcb_dl": {
+   "wartosc": 132.588,
+   "zrodlo": "model",
+   "opis": "Długość płytki"
+  },
+  "pcb_szer": {
+   "wartosc": 83.312,
+   "zrodlo": "model",
+   "opis": "Szerokość płytki"
+  },
+  "pcb_gr": {
+   "wartosc": 1.6,
+   "zrodlo": "zalozenie",
+   "opis": "Grubość laminatu"
+  },
+  "otwor_od": {
+   "wartosc": 3.556,
+   "zrodlo": "model",
+   "opis": "Oś otworu od krawędzi"
+  },
+  "otwor_sr": {
+   "wartosc": 3.048,
+   "zrodlo": "model",
+   "opis": "Średnica otworów"
+  },
+  "wys_gora": {
+   "wartosc": 18.0,
+   "zrodlo": "zalozenie",
+   "opis": "Najwyższy element nad górną płytką",
+   "krytyczny": true,
+   "uwaga": "Zmierz od laminatu do czubka najwyższego elementu albo wtyku."
+  },
+  "wys_dol": {
+   "wartosc": 3.0,
+   "zrodlo": "zalozenie",
+   "opis": "Luty pod dolną płytką",
+   "krytyczny": true
+  },
+  "na_przewody": {
+   "wartosc": 22.0,
+   "zrodlo": "zalozenie",
+   "opis": "Wolne miejsce przy wtykach SMA",
+   "krytyczny": true,
+   "uwaga": "Zmierz swój wtyk z najciaśniejszym łukiem przewodu."
+  },
+  "na_tasmy": {
+   "wartosc": 8.0,
+   "zrodlo": "zalozenie",
+   "opis": "Wolne miejsce przy złączach zasilania i sygnałów"
+  },
+  "dystans": {
+   "wartosc": 25.0,
+   "zrodlo": "karta",
+   "opis": "Długość słupków dystansowych między płytkami",
+   "krytyczny": true,
+   "uwaga": "Autor podaje 25 albo 30 mm. Wybierz swoje."
+  }
+ },
+ "bryly": [
+  {
+   "nazwa": "płytka",
+   "rola": "plytka",
+   "od": [
+    0,
+    0,
+    0
+   ],
+   "do": [
+    "pcb_dl",
+    "pcb_szer",
+    "pcb_gr"
+   ],
+   "barwa": "#6B2D8C"
+  },
+  {
+   "nazwa": "luty",
+   "rola": "twarde",
+   "od": [
+    8,
+    4,
+    "-wys_dol"
+   ],
+   "do": [
+    "pcb_dl - 8",
+    "pcb_szer - 4",
+    0
+   ],
+   "barwa": "#B9BDC2"
+  },
+  {
+   "nazwa": "elementy",
+   "rola": "twarde",
+   "od": [
+    8,
+    4,
+    "0 + pcb_gr"
+   ],
+   "do": [
+    "pcb_dl - 8",
+    "pcb_szer - 4",
+    "0 + pcb_gr + dystans - 6"
+   ],
+   "barwa": "#30353C"
+  },
+  {
+   "nazwa": "słupek dystansowy",
+   "rola": "twarde",
+   "od": [
+    "otwor_od - 3",
+    "otwor_od - 3",
+    "0 + pcb_gr"
+   ],
+   "do": [
+    "otwor_od + 3",
+    "otwor_od + 3",
+    "1*(dystans + pcb_gr)"
+   ],
+   "barwa": "#D9B24C",
+   "ksztalt": "walec",
+   "os": 2
+  },
+  {
+   "nazwa": "słupek dystansowy",
+   "rola": "twarde",
+   "od": [
+    "otwor_od - 3",
+    "pcb_szer - otwor_od - 3",
+    "0 + pcb_gr"
+   ],
+   "do": [
+    "otwor_od + 3",
+    "pcb_szer - otwor_od + 3",
+    "1*(dystans + pcb_gr)"
+   ],
+   "barwa": "#D9B24C",
+   "ksztalt": "walec",
+   "os": 2
+  },
+  {
+   "nazwa": "słupek dystansowy",
+   "rola": "twarde",
+   "od": [
+    "pcb_dl - otwor_od - 3",
+    "otwor_od - 3",
+    "0 + pcb_gr"
+   ],
+   "do": [
+    "pcb_dl - otwor_od + 3",
+    "otwor_od + 3",
+    "1*(dystans + pcb_gr)"
+   ],
+   "barwa": "#D9B24C",
+   "ksztalt": "walec",
+   "os": 2
+  },
+  {
+   "nazwa": "słupek dystansowy",
+   "rola": "twarde",
+   "od": [
+    "pcb_dl - otwor_od - 3",
+    "pcb_szer - otwor_od - 3",
+    "0 + pcb_gr"
+   ],
+   "do": [
+    "pcb_dl - otwor_od + 3",
+    "pcb_szer - otwor_od + 3",
+    "1*(dystans + pcb_gr)"
+   ],
+   "barwa": "#D9B24C",
+   "ksztalt": "walec",
+   "os": 2
+  },
+  {
+   "nazwa": "płytka 2",
+   "rola": "twarde",
+   "od": [
+    0,
+    0,
+    "1*(dystans + pcb_gr)"
+   ],
+   "do": [
+    "pcb_dl",
+    "pcb_szer",
+    "1*(dystans + pcb_gr) + pcb_gr"
+   ],
+   "barwa": "#6B2D8C"
+  },
+  {
+   "nazwa": "elementy",
+   "rola": "twarde",
+   "od": [
+    8,
+    4,
+    "1*(dystans + pcb_gr) + pcb_gr"
+   ],
+   "do": [
+    "pcb_dl - 8",
+    "pcb_szer - 4",
+    "1*(dystans + pcb_gr) + pcb_gr + wys_gora"
+   ],
+   "barwa": "#30353C"
+  },
+  {
+   "nazwa": "przewody SMA",
+   "rola": "przewody",
+   "od": [
+    "pcb_dl",
+    6,
+    0
+   ],
+   "do": [
+    "pcb_dl + na_przewody",
+    "pcb_szer - 6",
+    "1*(dystans + pcb_gr) + pcb_gr + wys_gora"
+   ],
+   "barwa": "#D9B24C"
+  },
+  {
+   "nazwa": "przewody sygnałowe",
+   "rola": "przewody",
+   "od": [
+    "-na_tasmy",
+    6,
+    0
+   ],
+   "do": [
+    0,
+    "pcb_szer - 6",
+    "1*(dystans + pcb_gr) + pcb_gr + wys_gora"
+   ],
+   "barwa": "#B03030"
+  }
+ ],
+ "otwory": [
+  {
+   "x": "otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  }
+ ],
+ "zlacza": [],
+ "strefy": [],
+ "przylacza": [
+  {
+   "id": "srodek",
+   "nazwa": "przewody",
+   "punkt": [
+    "pcb_dl/2",
+    "pcb_szer/2",
+    "1*(dystans + pcb_gr) + pcb_gr + wys_gora"
+   ]
+  }
+ ],
+ "mocowanie": {
+  "rodzaj": "od_spodu",
+  "mozliwe": [
+   "od_spodu",
+   "slupki",
+   "brak"
+  ],
+  "odstep": 4.4,
+  "wkret": "sruba_m3x10",
+  "podpory": []
+ },
+ "nakladki": {},
+ "zdjecia": [],
+ "uwagi": [
+  "Obrys i otwory z plików Gerber projektu Joker SDR autorów SP9DK i SP9LVZ (joker.jrl.pl).",
+  "Wysokości elementów i miejsce na przewody są założeniem. Zmierz je na swoich płytkach, zanim wydrukujesz obudowę."
+ ],
+ "montaz_opis": "Przykręć od spodu szuflady czterema śrubami M3×10 w słupki dystansowe z gwintem wewnętrznym",
+ "zestaw": {
+  "inne": [
+   [
+    4,
+    "słupek dystansowy M3 z gwintem wewnętrznym (pierwszy poziom nad dolną płytką)"
+   ]
+  ]
+ },
+ "wariant": "25 mm",
+ "warianty_nazwa": "Słupki dystansowe",
+ "warianty": [
+  {
+   "nazwa": "25 mm",
+   "wymiary": {
+    "dystans": 25.0
+   }
+  },
+  {
+   "nazwa": "30 mm",
+   "wymiary": {
+    "dystans": 30.0
+   }
+  }
+ ]
+}

@@ -23,7 +23,8 @@ FORMAT = "EnclosureStudio"
 # 12: bieżniki opon i panele radiostacji, które układają się same; starsza wersja narysowałaby inną gałkę.
 # 13: komora akumulatora pod dnem; starsza wersja zbudowałaby samo pudełko bez niej.
 # 14: akumulator w tylnym narożu radiostacji; starsza wersja nie zna takiego miejsca.
-SCHEMAT = 14
+# 15: tabliczka z logo, śruby od spodu i okno ekranu dotykowego; starsza wersja narysowałaby ten sam projekt bez nich.
+SCHEMAT = 15
 
 PARAMETRY = {
     "ksztalt": "prostokatna", "rura_wnetrze": "szuflada", "rura_sr": 0.0, "rura_dl": 0.0, "rura_sciana": 3.0,
@@ -40,7 +41,7 @@ PARAMETRY = {
     "pietro_uchwyt": "wyciecie", "pietro_uchwyt_szer": 24.0, "pietro_uchwyt_x": 0.0, "pietro_uchwyt_sr": 4.0, "pietro_blokada": "zatrzask", "pietro_stop": True,
     "pietro_etykieta": "numer", "pietro_etykieta_wys": 5.0,
     "pietro_przepust": "wyciecie", "pietro_przepust_szer": 20.0, "pietro_przepust_wys": 8.0, "pietro_przepust_x": 0.0,
-    "radio_szer": 0.0, "radio_wys": 0.0, "radio_gl": 0.0, "radio_panel_przod": 5.0, "radio_panel_tyl": 4.5, "radio_zapas": 6.0, "radio_samouklad": True,
+    "radio_szer": 0.0, "radio_wys": 0.0, "radio_gl": 0.0, "radio_panel_przod": 5.0, "radio_panel_tyl": 4.5, "radio_zapas": 6.0, "radio_samouklad": True, "radio_podzial": False, "drukarka": "stol_256", "drukarka_x": 256.0, "drukarka_y": 256.0, "drukarka_z": 256.0,
     "radio_podpora": "skladana", "radio_podpora_kat": 12.0, "radio_nozka_wys": 9.0, "radio_nozka_sr": 14.0,
     "radio_boki": "brak", "radio_boki_sposob": "nakretka", "radio_boki_ile": 1, "radio_boki_rozstaw": 40.0, "radio_boki_od_przodu": 0.0, "radio_boki_wys": 0.0,
     "radio_uchwyt": "brak", "radio_palak_sr": 28.0, "radio_palak_gr": 12.0, "radio_palak_pret": "m6", "radio_palak_budowa": "sam", "radio_palak_pozycja": "podstawka", "radio_luz_zebow": 0.35, "radio_masa": 3.0,
@@ -131,6 +132,7 @@ OPISY = {
     "ucho_otwor": (T("Otwór w uchu"), "mm", 2.0, 8.0),
     "stopka_wym": (T("Stopka słupka"), "mm", 0.5, 4.0), "pachwina_wym": (T("Pachwina przy dnie"), "mm", 0.6, 4.0),
     "kolnierz_wys": (T("Wysokość kołnierza"), "mm", 0.6, 3.0), "dysza": (T("Dysza drukarki"), "mm", 0.2, 1.0),
+    "drukarka_x": (T("Szerokość stołu"), "mm", 100.0, 1000.0), "drukarka_y": (T("Głębokość stołu"), "mm", 100.0, 1000.0), "drukarka_z": (T("Wysokość druku"), "mm", 100.0, 1000.0),
     "limit_trojkatow": (T("Limit trójkątów na część"), "tys.", 50.0, 3000.0),
     "napis_wys": (T("Wysokość liter"), "mm", 3.0, 30.0), "napis_gleb": (T("Głębokość liter"), "mm", 0.2, 2.0),
     "napis_x": (T("Napis: przesunięcie X"), "mm", -200.0, 200.0), "napis_y": (T("Napis: przesunięcie Y"), "mm", -200.0, 200.0),

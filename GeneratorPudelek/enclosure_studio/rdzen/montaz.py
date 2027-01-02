@@ -7,7 +7,7 @@ a wkrętak potrzebuje wolnego słupa nad łbem wkręta.
 from collections import Counter
 from dataclasses import dataclass, replace
 
-from . import akumulator, dekielek, dioda, gniazdo_anteny, kratka, pietra, radio_uchwyty, uszczelka_zlacza, uszczelki_otworow, wkrety, zasilanie
+from . import akumulator, dekielek, dioda, dzielenie, ekran_dotykowy, gniazdo_anteny, kratka, pietra, radio_uchwyty, uszczelka_zlacza, uszczelki_otworow, wkrety, zasilanie
 from .przestrzen import BOCZNE, Bryla, pudlo_swiata, zderzenie
 from enclosure_studio.jezyk import T, znak
 
@@ -126,7 +126,8 @@ def _kroki_szafki(plan):
 
 def _kroki_radia(plan):
     """Najpierw to, co przykręca się do pustego profilu, potem szuflady, a na końcu oba panele."""
-    p, wynik, panele = plan.p, [], plan.szafka.panele
+    p, panele = plan.p, plan.szafka.panele
+    wynik = [Krok(tytul, opis) for tytul, opis in dzielenie.kroki(plan)]
     for nr in pietra.BOKI:
         wynik += _na_sciance(nr, panele[nr].plan)
     if p["radio_boki"] != "brak":
@@ -363,7 +364,7 @@ def _krok_elementu(plan, u):
     sruby = ", ".join(f"{n}× {nazwa}" for nazwa, n in liczba.items())
     gdzie = {"szyny": T("Wsuń złączem w ściankę i wciśnij drugi koniec pod zaczepy"), "zatrzaski": T("Wciśnij między zatrzaski"),
              "pionowe": T("Wsuń w prowadnice"), "ramka": T("Przykręć płytkę do ramki, a ramkę do wsporników korpusu"),
-             "polka": T("Przykręć płytkę do półki, a półkę do nóg"), "przez_pokrywe": T("Przełóż wkręty przez pokrywę i płytkę, od tyłu dociśnij listwami"),
+             "od_spodu": T("Postaw na tulejach i przykręć od spodu w metalowe słupki"), "polka": T("Przykręć płytkę do półki, a półkę do nóg"), "przez_pokrywe": T("Przełóż wkręty przez pokrywę i płytkę, od tyłu dociśnij listwami"),
              "brak": T("Ustaw na miejscu")}.get(rodzaj, T("Połóż na podparciu i przykręć"))
     if rodzaj == "szyny" and not any(z.otwarte and z.sciana in BOCZNE for z in u.zlacza):
         gdzie = T("Połóż na szynach i wciśnij oba końce pod zaczepy")
@@ -378,6 +379,8 @@ def _krok_elementu(plan, u):
 def _przy_uszczelce(plan, u):
     """Gniazda, przyciski i osie na panelu mają wspólny krok z uszczelką; elementy w korpusie dostają na nią osobny."""
     ma = not u.w_korpusie and any(uszczelki_otworow.rodzaj(plan.p, z) == "podkladka" and any(k.wlasciciel == u.id and k.czesc.startswith("uszczelka_zlacza_" + z.ident) for k in plan.ksztalty) for z in u.zlacza)
+    if any(k.wlasciciel == u.id and k.czesc.startswith(ekran_dotykowy.CZESC) for k in plan.ksztalty):
+        return " " + T("Najpierw włóż uszczelkę TPU we wnękę za oknem. Śruby dokręcaj po trochu na krzyż, aż płytka oprze się o słupki.")
     return " " + T("Uszczelka TPU leży od środka, we wnęce w ściance.") if ma else ""
 
 

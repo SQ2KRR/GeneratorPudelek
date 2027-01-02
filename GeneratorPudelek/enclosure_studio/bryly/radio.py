@@ -8,7 +8,7 @@ from ..rdzen import konstrukcja, pancerz, pietra, radio_dodatki, radio_plecy, ra
 from ..rdzen.ksztalty import DODAJ, OTWOR, PODCIECIE, pryzmat, pudlo
 from ..rdzen.przestrzen import SWIAT
 from . import gwint, obudowa, szafka
-from .prymitywy import W, bryla, grupy, oczysc, otwory, polacz, polozenie, utrwal_polozenie
+from .prymitywy import W, bryla, grupy, oczysc, odetchnij, otwory, polacz, polozenie, utrwal_polozenie
 from enclosure_studio.jezyk import T
 
 NIESKONCZONOSC = 2000.0
@@ -62,6 +62,7 @@ def _koniec(plan, panel, uwagi):
 def pokrywa(plan, panel, uwagi):
     s = na_miejsce(obudowa.pokrywa(panel.plan, uwagi), panel.uklad)
     wyciecia = otwory([k for k in plan.wlasne if k.czesc == f"pokrywa_{panel.nazwa}"])
+    odetchnij()
     return oczysc(s.cut(wyciecia), "pokrywa") if wyciecia else s
 
 

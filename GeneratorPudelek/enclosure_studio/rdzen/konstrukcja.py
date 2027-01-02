@@ -7,7 +7,7 @@ dla każdej części do wydruku. Generator brył tylko go wykonuje.
 import math
 from dataclasses import dataclass, field
 
-from . import akumulator, dioda, dlawik, gniazdo_anteny, klapka, krawedzie, mocowania, na_wprost, oprawa, pancerz, pismo, przycisk, radiator, styk, uszczelka, uszczelka_zlacza, uszczelki_otworow, wkrety, wnetrze, wyprowadzenia
+from . import akumulator, dioda, dlawik, ekran_dotykowy, gniazdo_anteny, klapka, krawedzie, mocowania, na_wprost, oprawa, pancerz, pismo, przycisk, radiator, styk, tabliczka, uszczelka, uszczelka_zlacza, uszczelki_otworow, wkrety, wnetrze, wyprowadzenia
 from .ksztalty import CZESC_OSI, DODAJ, OTWOR, otoczka, pryzmat, pudlo, walec
 from .przestrzen import NAZWY_SCIAN, SCIANY, SWIAT, Uklad, pudlo_swiata, zderzenie
 from .umieszczenie import umiesc_wszystkie
@@ -299,7 +299,7 @@ def _wyprowadzenia(plan):
         plan.uwagi += [(poziom, z.element, tresc) for poziom, tresc in uwagi]
         if not ksztalty:
             continue
-        if z.rodzaj == "okno" and z.sciana == "pokrywa" and p["szybka"] and not oprawa.uzywana(p):
+        if z.rodzaj == "okno" and z.sciana == "pokrywa" and p["szybka"] and not oprawa.uzywana(p) and not ekran_dotykowy.dotykowy(z):
             plan.ksztalty += wyprowadzenia.szybka(p, z, granice)
         if z.tryb == "zatyczka" and z.sciana in BOCZNE:
             plan.ksztalty += wyprowadzenia.zatyczka(p, z, granice)
@@ -317,7 +317,7 @@ def _ramki_szybek(plan):
         plan.uwagi.append(("blad", "", T("wybierz wkręt ramki szybki")))
         return
     for z in plan.zlacza():
-        if z.rodzaj != "okno" or not z.otwarte or z.sciana != "pokrywa":
+        if z.rodzaj != "okno" or not z.otwarte or z.sciana != "pokrywa" or ekran_dotykowy.dotykowy(z):
             continue
         wew, zew = wyprowadzenia.licowania(z, plan.wnetrze.granice, p["pokrywa"])
         o = oprawa.policz(p, z, wkret, wyprowadzenia.margines_okna(p, z), wew)
@@ -349,6 +349,8 @@ SZCZELNOSC = {
 
 
 def uwaga_szczelnosci(p, z, ma_uszczelke=False):
+    if z.rodzaj == tabliczka.RODZAJ:
+        return "informacja", z.element, T("{0}: gniazdo nie przechodzi przez ściankę, więc nie wpływa na szczelność").format(z.nazwa)
     if z.rodzaj == "glosnik":
         return "informacja", z.element, T("{0}: o ochronie przed wodą decyduje membrana za kratką").format(z.nazwa)
     rodzaj = uszczelki_otworow.rodzaj(p, z)
@@ -827,9 +829,11 @@ def _zajete_radiatorem(plan, sciana):
     wynik += [(z.punkt[i] - r, z.punkt[i] + r) for z in plan.zlacza() if z.otwarte and z.sciana == sciana
               for r in [z.gniazdo.get("szer", z.gniazdo.get("srednica", 0.0)) / 2 + radiator.PRZY_WTYCZCE]]
     lico = _lico(plan, sciana) + SCIANY[sciana][1 - i] * plan.p["sciana"]
+    # Gładki kołnierz biegnie dookoła całej obudowy. Żebra mają w niego wchodzić, a nie znikać na całej długości ścianki.
+    przeszkody = [o for o in OMIJA_RADIATOR if plan.p["naroza"] != "kolnierz" or o != T("ucho śruby")]
     for k in plan.ksztalty:
         b = k.bryla()
-        if k.czesc == "korpus" and k.opis in OMIJA_RADIATOR and b.dol[1 - i] - 0.5 < lico + SCIANY[sciana][1 - i] < b.gora[1 - i] + 0.5:
+        if k.czesc == "korpus" and k.opis in przeszkody and b.dol[1 - i] - 0.5 < lico + SCIANY[sciana][1 - i] < b.gora[1 - i] + 0.5:
             wynik.append((b.dol[i] - 1.0, b.gora[i] + 1.0))
     return wynik
 
@@ -877,7 +881,7 @@ def _stopki_slupkow(plan):
     if not p["stopki_slupkow"]:
         return
     for k in list(plan.ksztalty):
-        if k.czesc != "korpus" or k.dzialanie != DODAJ or k.rodzaj != "walec" or k.bryla().dol[2] > 0:
+        if k.czesc != "korpus" or k.dzialanie != DODAJ or k.rodzaj != "walec" or k.opis == mocowania.TULEJA or k.bryla().dol[2] > 0:
             continue
         x, y, r = k.dane
         x, y, _ = k.uklad.punkt((x, y, 0))

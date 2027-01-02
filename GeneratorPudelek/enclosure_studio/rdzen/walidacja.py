@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass, replace
 from itertools import combinations
 
-from . import biblioteka, dekielek, montaz, na_wprost, pietra, przewody, radiator, rura_boki, sterowanie, styk, uszczelka_zlacza, uzytecznosc, wyprowadzenia, zasilanie
+from . import biblioteka, dekielek, drukarka, montaz, na_wprost, pietra, przewody, radiator, rura_boki, sterowanie, styk, uszczelka_zlacza, uzytecznosc, wyprowadzenia, zasilanie
 from .ksztalty import DODAJ, NA_ZEWNATRZ, OS
 from .umieszczenie import ZARYS
 from .przestrzen import NAZWY_SCIAN, iloczyn, obejmij, pudlo_swiata, suma, zderzenie
@@ -83,6 +83,8 @@ def _sprawdz_szafke(plan):
         uwagi += [replace(u, tresc=T("Szuflada {0}: {1}").format(q.nr, u.tresc)) for u in sprawdz(q.plan).uwagi]
     for q in plan.szafka.panele.values() if plan.szafka.radio else ():
         uwagi += [replace(u, tresc=f"{pietra.PANELE[q.nazwa]}: {u.tresc}") for u in sprawdz(q.plan).uwagi]
+    if plan.szafka.radio:
+        uwagi += [Uwaga(poziom, "", tresc) for poziom, tresc in drukarka.uwagi(plan)]
     return Raport(uwagi + list(_gabaryty(plan)) + list((_faktury if plan.szafka.radio else _bez_faktur)(plan)))
 
 
@@ -286,7 +288,7 @@ def _obok_walca(k, b):
 
 
 # Część opisów kształtów jest tłumaczona, a część nie, więc liczą się obie postacie.
-WLASNE_NA_STYK = {uszczelka_zlacza.OPIS_WNEKI, *(q for opis in ("zaczep", "zatrzask", "słupek", "prowadnica pionowa", "światłowód", "tulejka", "tuleja dławika", "mufa anteny", "podpora mufy") for q in (opis, T(opis)))}
+WLASNE_NA_STYK = {uszczelka_zlacza.OPIS_WNEKI, *(q for opis in ("zaczep", "zatrzask", "słupek", "prowadnica pionowa", "światłowód", "tulejka", "tuleja dławika", "mufa anteny", "podpora mufy", "tabliczka", "tuleja śruby") for q in (opis, T(opis)))}
 
 
 def _zamierzone(k, b):

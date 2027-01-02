@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/GeneratorPudelek.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Generator Pudełek"></p>
 
-# Generator Pudełek (Enclosure Generator) 10.0
+# Generator Pudełek (Enclosure Generator) 11.4
 
 **Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Wybierasz podzespoły, a dodatek buduje obudowę z mocowaniami, otworami i uszcz
 
 | Wersja | Stan | Wymagania | Licencja |
 |:---:|:---:|:---:|:---:|
-| 10.0 | do prób | FreeCAD 1.1+ | [MIT](LICENSE) |
+| 11.4 | do prób | FreeCAD 1.1+ | [MIT](LICENSE) |
 
-### [⬇ Pobierz wersję 10.0](https://github.com/SQ2KRR/GeneratorPudelek/raw/main/wydania/GeneratorPudelek-10.0.zip)
+### [⬇ Pobierz wersję 11.4](https://github.com/SQ2KRR/GeneratorPudelek/raw/main/wydania/GeneratorPudelek-11.4.zip)
 
 <table>
 <tr>
@@ -22,6 +22,8 @@ Wybierasz podzespoły, a dodatek buduje obudowę z mocowaniami, otworami i uszcz
 <td width="33%" align="center"><img src="grafiki/prototyp/montaz/04_obudowa_pokrywa_uszczelka.webp" alt="Montaż elektroniki i uszczelki"><br><sub>Montaż elektroniki i uszczelki</sub></td>
 </tr>
 </table>
+
+<p align="center"><img src="grafiki/joker_sdr.webp" width="100%" alt="Dziesięć obudów do Joker SDR, render z programu"><br><sub>Dziesięć obudów do Joker SDR, render z programu</sub></p>
 
 <p align="center"><img src="grafiki/zrzut_plaska_zlozona.webp" width="100%" alt="Zrzut z programu: obudowa Płaska z akumulatorem DeWalt DCB182 w tylnym narożu. W tym samym miejscu zmienisz go na Parkside X20V"><br><sub>Zrzut z programu: obudowa Płaska z akumulatorem DeWalt DCB182 w tylnym narożu. W tym samym miejscu zmienisz go na Parkside X20V</sub></p>
 
@@ -37,10 +39,12 @@ Wybierasz podzespoły, a dodatek buduje obudowę z mocowaniami, otworami i uszcz
 
 - Pudełka, rury z dekielkami i obudowy z szufladami w środku: do 10 pięter płytek za jedną pokrywą
 - Obudowa radiostacji do własnego TRX-a. Na liście czeka 18 gotowych: szczelne ze wzorem na ściankach, z żebrami albo z głośnikiem z przodu i wentylatorami
+- Płaskie obudowy do transceivera Joker SDR: dziesięć zestawów pod ekrany od 1,14 do 7 cali, także Mini i Mikro
+- Wybór drukarki: szeroka obudowa idzie w całości albo dzieli się na kawałki, które mieszczą się na jej stole
 - Płaska radiostacja z akumulatorem Parkside albo DeWalt w tylnym narożu, równo ze ściankami, a obok skrzynka na złącza i radiator; trzy gotowe zestawy
 - Akumulator DeWalt XR albo Parkside X20V na plecach pudełka, zlicowany ze ściankami, i trzy gotowe obudowy: sterownik, zasilacz i terenowa
 - Generator gałek do enkoderów i potencjometrów: 22 wzory, guma TPU z 14 bieżnikami, skale i podświetlenie. Gałkę przeciągasz myszą na oś, na planszy albo na modelu
-- Biblioteka 220 podzespołów: Arduino, ESP32, STM32, Raspberry Pi, wyświetlacze, czujniki, przekaźniki, przyciski i diody; do tego własne płytki
+- Biblioteka 233 podzespołów: Arduino, ESP32, STM32, Raspberry Pi, wyświetlacze, czujniki, przekaźniki, przyciski i diody; do tego własne płytki
 - Obudowa sama rośnie i maleje z zawartością albo trzyma wymiar wpisany w milimetrach
 - Widok wnętrza, widok rozłożony i rysunek złożeniowy do PDF
 - Mocowania, złącza, uszczelki TPU, napisy, wzory powierzchni i żebra jak w radiatorze
@@ -69,9 +73,9 @@ Wybierasz podzespoły, a dodatek buduje obudowę z mocowaniami, otworami i uszcz
 
 ## Zanim użyjesz
 
-- Komory na akumulator ani płaskiej radiostacji nikt jeszcze nie wydrukował. Daj bezpiecznik tuż za stykami i odcięcie przy ok. 15 V, bo akumulator może nie mieć własnego zabezpieczenia.
+- Komory na akumulator ani płaskiej radiostacji nikt jeszcze nie wydrukował. Daj bezpiecznik tuż za stykami i odcięcie przy ok. 15 V, bo akumulator może nie mieć własnego zabezpieczenia. Obudów do Joker SDR też nikt nie wydrukował, a wymiary płytek Mini i Mikro są założone.
 - Prototyp odbiornika RTK działa, ale jego szczelności nie sprawdzono i nie ma potwierdzonej klasy IP.
-- Większość wymiarów z biblioteki pochodzi z kart, zdjęć albo jest typowa. Przed drukiem zmierz swoją płytkę. Wersji 10.0 nie drukowano. Pałąk radiostacji obciąż na próbę, zanim zaczniesz ją za niego nosić.
+- Większość wymiarów z biblioteki pochodzi z kart, zdjęć albo jest typowa. Przed drukiem zmierz swoją płytkę. Wersji 11.4 nie drukowano. Pałąk radiostacji obciąż na próbę, zanim zaczniesz ją za niego nosić.
 
 ## Dokumentacja
 
@@ -79,6 +83,7 @@ Wybierasz podzespoły, a dodatek buduje obudowę z mocowaniami, otworami i uszcz
 - [Instrukcja](GeneratorPudelek/README.md)
 - [Obudowa z szufladami](GeneratorPudelek/dokumentacja/SZUFLADY.md)
 - [Radiostacja i gałki](GeneratorPudelek/dokumentacja/RADIOSTACJA.md)
+- [Obudowa do Joker SDR](GeneratorPudelek/dokumentacja/JOKER_SDR.md)
 - [Akumulator z tyłu](GeneratorPudelek/dokumentacja/AKUMULATOR.md)
 - [Ograniczenia](GeneratorPudelek/dokumentacja/OGRANICZENIA.md)
 - [Jak zbudować stację bazową RTK](https://github.com/SQ2KRR/GeneratorAnten/blob/main/QFHStudio/docs/STACJA_BS.md)

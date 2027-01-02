@@ -11,6 +11,7 @@ import re
 import FreeCAD as App
 
 from .. import WERSJA, sciezka
+from ..rdzen import drukarka
 from ..rdzen.biblioteka import Biblioteka
 
 USTAWIENIA = "User parameter:BaseApp/Preferences/Mod/EnclosureStudio"
@@ -75,6 +76,11 @@ def zapisz_domyslne_parametry(parametry):
     """Napis i narzucone gabaryty należą do konkretnej obudowy, więc do wartości domyślnych nie wchodzą."""
     pomin = ("napis", "min_", "max_")
     ustawienia().SetString("DomyslneParametry", json.dumps({k: v for k, v in parametry.items() if not k.startswith(pomin)}))
+
+
+def zapamietaj_drukarke(parametry):
+    """Drukarka należy do użytkownika, a nie do projektu, więc raz wybrana czeka w każdym następnym."""
+    ustawienia().SetString("DomyslneParametry", json.dumps({**domyslne_parametry(), **{k: parametry[k] for k in drukarka.PARAMETRY}}))
 
 
 def stan_okna():

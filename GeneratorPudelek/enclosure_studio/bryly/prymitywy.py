@@ -87,6 +87,7 @@ def _drut_otoczki(xa, ya, ra, xb, yb, rb, d, z):
 
 def bryla(k):
     """BREP pojedynczego kształtu, ustawiony w układzie obudowy."""
+    odetchnij()
     z0, z1, na_koncu = min(k.z0, k.z1), max(k.z0, k.z1), k.z1 >= k.z0
     if k.rodzaj == "walec":
         s = _walec(*k.dane, z0, z1, k.rozszerzenie, na_koncu)
@@ -153,6 +154,7 @@ def polacz(ksztalty):
     ksztalty = [s for s in ksztalty if s and not s.isNull()]
     if not ksztalty:
         return None
+    odetchnij()
     return ksztalty[0] if len(ksztalty) == 1 else ksztalty[0].multiFuse(ksztalty[1:])
 
 
@@ -160,7 +162,8 @@ def grupy(ksztalty):
     """Łączy kształty dodawane, wycinając podcięcia tylko z grupy tego samego elementu."""
     wynik = []
     for wlasciciel in dict.fromkeys(k.wlasciciel for k in ksztalty):
-        dodane = [bryla(k) for k in ksztalty if k.wlasciciel == wlasciciel and k.dzialanie == DODAJ]
+        odetchnij()
+        dodane = [s for k in ksztalty if k.wlasciciel == wlasciciel and k.dzialanie == DODAJ for s in (_litery(k) if k.rodzaj == "tekst" else [bryla(k)])]
         podciecia = [bryla(k) for k in ksztalty if k.wlasciciel == wlasciciel and k.dzialanie == PODCIECIE]
         if podciecia:
             dodane = [_wytnij_slupki(polacz(dodane), podciecia)]
@@ -185,18 +188,35 @@ def _litery(k):
     return list(s.Solids)
 
 
+def _nic():
+    pass
+
+
+oddech = [_nic]      # edytor wstawia tu odświeżanie okna; testy i makra liczą bez niego
+
+
+def odetchnij():
+    """Wołane między długimi działaniami jądra, żeby system nie uznał FreeCAD za zawieszony."""
+    oddech[0]()
+
+
 def oczysc(s, nazwa):
     """Usuwa zbędne podziały ścian i pilnuje, żeby wynik był poprawną, dodatnią bryłą."""
+    odetchnij()
     try:
         s = s.removeSplitter()
     except BLAD_JADRA:
         pass  # Scalanie ścian jest kosmetyką; bryła pozostaje poprawna bez niego.
     if s.isNull() or not s.Solids:
         raise BladBryly(T("{0}: nie powstała żadna bryła").format(nazwa))
-    if not s.isValid():
+    odetchnij()
+    poprawna = s.isValid()      # przy moletce jedno sprawdzenie trwa ponad sekundę, więc nie pytamy dwa razy
+    if not poprawna:
         s = s.copy()
         s.fix(1e-4, 1e-4, 1e-3)
-    if not s.isValid() or s.Volume <= 0:
+        poprawna = s.isValid()
+    odetchnij()
+    if not poprawna or s.Volume <= 0:
         raise BladBryly(T("{0}: bryła jest niepoprawna").format(nazwa))
     return utrwal_polozenie(s.Solids[0] if len(s.Solids) == 1 else s)
 

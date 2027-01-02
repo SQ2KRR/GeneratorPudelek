@@ -5,18 +5,13 @@ wymiar i każdy element, a panele układają się same.
 """
 
 import copy
-from dataclasses import dataclass, field
 
-from . import akumulator, galka, pietra, powierzchnie, projekt as pr, radiator, uklad_radia, uklad_rury
+from . import akumulator, galka, joker, pietra, powierzchnie, projekt as pr, radiator, uklad_radia, uklad_rury
+from .radio_zestaw import PRZOD, SZCZELNA, UCHWYTY, ZEBRA, Gotowa
 from enclosure_studio.jezyk import T
 
+PANELE_RAZEM, KOMORA_Z_TYLU = 9.5, 76.0      # oba panele i komora akumulatora drukują się osobno, więc nie liczą się do długości profilu
 STOL = 256.0                 # bok typowego stołu; większe radiostacje mówią wprost, że się na nim nie zmieszczą
-UCHWYTY = {"radio_podpora": "nozki", "radio_boki": "m8", "radio_boki_sposob": "nakretka", "radio_boki_ile": 1, "radio_uchwyt": "palak", "radio_palak_pozycja": "podstawka",
-           "radio_raczki": "moletowane", "szybka_usz_scisk": 15.0}
-# Uszczelka z daszkiem potrzebuje kilka razy mniejszego docisku niż płaska, więc długi panel nie ugina się między śrubami.
-SZCZELNA = {**UCHWYTY, "naroza": "kolnierz", "mocowanie_szybki": "ramka", "rozstaw_srub": 50.0, "uszczelka_przekroj": "daszkowy", "uszczelka_szer": 2.2, "uszczelka_wys": 2.6, "uszczelka_scisk": 15.0, "krawedz_pokrywy_wym": 1.4, "sciana": 3.0, "dno": 3.0}
-# Tylny panel zostaje gładki: między gniazdami i szczelinami żebra byłyby poszatkowane.
-ZEBRA = {"radiator": "sciany", "radiator_wys": 6.0, "radiator_gr": 2.4, "radiator_przerwa": 5.0}
 TEREN = {**UCHWYTY, **ZEBRA}
 # Powietrze wchodzi szczelinami po bokach, a wentylatory wyrzucają je z tyłu; dlatego te wersje nie mają uszczelek.
 PRZEWIEWNA = {**TEREN, "uszczelnienie": False, "uszczelki_zlaczy": False, "uszczelki_otworow": False, "uszczelki_pokrywy": False, "radio_wentylacja": "tyl_boki", "szczelina_dl": 36.0, "szczelina_szer": 3.0, "szczelina_odstep": 5.0,
@@ -26,12 +21,11 @@ TYL = {"so239_kolnierz": 1, "xt60e_panel": 1, "bezpiecznik_5x20": 1, "zacisk_mas
 TYL_BAZY = {**TYL, "so239_kolnierz": 2, "powerpole_panel": 1}
 MIKROFON = {"gniazdo_mikrofonowe_8": 1, "jack_35_panel": 1}
 PLYTKI = {"stm32_black_pill": 1, "si5351_bez_sma": 1, "tda2030": 1, "lm2596_modul": 1}
-PRZOD = {"glosnik_okragly": "przod"}
 BOCZNA = ("podswietlana", 18.0, 15.0, {"obejma": "brak"})      # sama gałka, bo przy krawędzi panelu na obejmę nie ma miejsca
 W_SIATCE, W_RAMCE = {"kratka": "siatka", "oprawa": "pierscien"}, {"oprawa": "ramka"}
 # Style mają gładki kołnierz zamiast uszu śrub, a grubsza ścianka pozwala mocniej zaokrąglić profil.
 ZAOKRAGLONA = {**SZCZELNA, "sciana": 4.0, "dno": 4.0, "promien": 9.0, "krawedz_pokrywy_wym": 2.0, "radio_raczki": "brak", "radio_uchwyt": "brak", "radio_boki": "brak"}
-RETRO = {**ZAOKRAGLONA, "radio_tloczenia": "plus", "radio_tloczenia_szer": 12.0, "radio_tloczenia_wys": 2.4, "radio_uchwyt": "gorny", "barwy": "oliwkowy"}
+RETRO = {**ZAOKRAGLONA, "radio_tloczenia": "plus", "radio_tloczenia_szer": 12.0, "radio_tloczenia_wys": 2.4, "radio_uchwyt": "palak", "radio_boki": "m6", "barwy": "oliwkowy"}
 WOJSKOWA = {**SZCZELNA, "radio_raczki": "oslony", "radio_raczki_wysieg": 40.0, "radio_uchwyt": "brak", "barwy": "oliwkowy"}
 NOWOCZESNA = {**ZAOKRAGLONA, "radio_podpora": "skladana", "barwy": "czarny"}
 BIURKOWA = {**PRZEWIEWNA, "radiator": "brak", "naroza": "kolnierz", "zebra": False, "promien": 6.0, "radio_raczki": "brak", "radio_uchwyt": "brak", "radio_boki": "brak", "radio_wentylacja": "tyl_gora", "barwy": "niebieski"}
@@ -39,31 +33,13 @@ PLASKA = {**SZCZELNA, "radio_podpora": "klejone", "radio_raczki": "brak", "radio
 W_SZCZELINY = {"kratka": "szczeliny"}
 TYL_PLASKIEJ = {"so239_kolnierz": 1, "gniazdo_dc_m11": 1, "radiator_aluminiowy": 1}
 MIEJSCA_Z_TYLU = {"radiator_aluminiowy": ((0.0, 13.0),), "so239_kolnierz": ((-13.0, -20.4),), "gniazdo_dc_m11": ((17.0, -20.4),)}
-GRUPY = {"plaskie": T("Płaskie, z akumulatorem z tyłu"), "style": T("Nowoczesna, retro, wojskowa i biurkowa"), "szczelne": T("Szczelne, ze wzorem na ściankach"), "terenowe": T("Szczelne, z żebrami"), "przewiewne": T("Z głośnikiem z przodu i wentylatorami"), "dodatki": T("Do kompletu")}
+GRUPY = {joker.GRUPA: T("Joker SDR, ekrany od 1,9 do 7 cali"), "plaskie": T("Płaskie, z akumulatorem z tyłu"), "style": T("Nowoczesna, retro, wojskowa i biurkowa"), "szczelne": T("Szczelne, ze wzorem na ściankach"), "terenowe": T("Szczelne, z żebrami"), "przewiewne": T("Z głośnikiem z przodu i wentylatorami"), "dodatki": T("Do kompletu")}
 JAK_W_ZESTAWIE, Z_ZEBRAMI = "zestaw", "zebra"
 ZE_WZOREM = tuple(powierzchnie.RADIOWE)
 
 
-@dataclass(frozen=True)
-class Gotowa:
-    grupa: str
-    nazwa: str
-    opis: str
-    wielkosc: tuple                                   # szerokość, wysokość i głębokość profilu; 0 zostawia najmniejszą
-    elementy: dict                                    # {typ: ile sztuk}
-    galki: dict = field(default_factory=dict)         # {typ: wzór gałki albo (wzór, średnica, wysokość, zmiany)}
-    warianty: dict = field(default_factory=dict)      # {typ: rozmiar z biblioteki}
-    sciany: dict = field(default_factory=dict)        # {typ: ścianka}, gdy ma być inna niż zwykle
-    parametry: dict = field(default_factory=lambda: TEREN)
-    profil: str = "terenowa"
-    wzor: str = powierzchnie.GLADKA                   # na bokach i na górze
-    kratka: dict = field(default_factory=dict)        # wygląd otworów przed głośnikiem
-    wzor_ust: dict = field(default_factory=dict)      # podziałka i głębokość, gdy mają być inne niż zwykle
-    miejsca: dict = field(default_factory=dict)       # {typ: ((x, y), …)} na przednim panelu; bez nich układa program
-    akumulator: tuple = ()                            # (rodzaj, strona), gdy siedzi z tyłu radiostacji
-
-
 GOTOWE = {
+    **joker.GOTOWE,
     "plaska": Gotowa(
         "plaskie", T("Płaska"), T("Głośnik, duża gałka i ekran 2,4 cala w jednym rzędzie. Parkside leży w tylnym narożu, obok radiator i złącza, a z boku pałąk."), (229.0, 97.0, 167.0),
         {"tft_24_ili9341": 1, "enkoder_optyczny_38": 1, "przycisk_metal_m10": 3, **MIKROFON, "glosnik_okragly": 1, **TYL_PLASKIEJ, **PLYTKI},
@@ -89,7 +65,7 @@ GOTOWE = {
         miejsca={"tft_28_ili9341": ((-32.0, 8.0),), "enkoder_optyczny_38": ((48.0, 0.0),), "potencjometr_9": ((-91.0, 24.0), (-91.0, -24.0), (91.0, 24.0)), "enkoder_ec11": ((91.0, -24.0),),
                  "przycisk_metal_m8": ((-66.0, -36.0), (-49.0, -36.0), (-32.0, -36.0), (-15.0, -36.0), (2.0, -36.0), (21.0, 38.0), (74.0, 38.0), (21.0, -38.0), (74.0, -38.0))}),
     "retro": Gotowa(
-        "style", T("Retro"), T("Oliwkowa skrzynka z krzyżami na blasze, miernikiem wskazówkowym, głośnikiem za siatką i gałką z tarczą 0–100. Na górze rączka z owijką."), (225.0, 168.0, 190.0),
+        "style", T("Retro"), T("Oliwkowa skrzynka z krzyżami na blasze, miernikiem wskazówkowym, głośnikiem za siatką i gałką z tarczą 0–100. Na bokach obracany pałąk."), (225.0, 168.0, 190.0),
         {"max7219_8cyfr": 1, "miernik_wskazowkowy": 1, "glosnik_okragly": 1, "enkoder_optyczny_38": 1, "przelacznik_dzwigniowy_m6": 3, **MIKROFON, **TYL, **PLYTKI},
         {"enkoder_optyczny_38": "tarcza"}, {"glosnik_okragly": "66 mm"}, {**PRZOD, **{t: "tyl" for t in MIKROFON}}, RETRO, "uszczelniana", kratka=W_RAMCE,
         miejsca={"miernik_wskazowkowy": ((-49.0, 46.0),), "glosnik_okragly": ((-49.0, -33.0),), "max7219_8cyfr": ((50.0, 56.0),), "przelacznik_dzwigniowy_m6": ((22.0, 24.0), (50.0, 17.0), (78.0, 10.0)), "enkoder_optyczny_38": ((50.0, -39.0),)}),
@@ -170,7 +146,12 @@ GOTOWE = {
 
 def zastosuj(projekt, klucz, biblioteka, wyposazenie=True, scianki=JAK_W_ZESTAWIE):
     """Zmienia projekt w gotową radiostację. Bez `wyposazenia` zostają elementy, które już są, a zmienia się wielkość i wygląd."""
-    g, p = GOTOWE[klucz], projekt["parametry"]
+    wstaw(projekt, GOTOWE[klucz], biblioteka, wyposazenie, scianki)
+
+
+def wstaw(projekt, g, biblioteka, wyposazenie=True, scianki=JAK_W_ZESTAWIE):
+    """To samo dla zestawu spoza listy, np. złożonego w oknie Jokera."""
+    p = projekt["parametry"]
     pr.zastosuj_profil(projekt, g.profil)
     p.update({k: v for k, v in pr.PARAMETRY.items() if k.startswith(("radio_", "radiator"))})
     p.update({**g.parametry, **dict(zip(("radio_szer", "radio_wys", "radio_gl"), g.wielkosc))})
@@ -225,11 +206,13 @@ def _dopasuj(projekt, g):
             _zaloz_galke(projekt, e, g.galki[e["typ"]])
         if e["typ"] == uklad_radia.GLOSNIK and g.kratka:
             e["zlacza"].setdefault(projekt["definicje"][e["typ"]]["zlacza"][0]["id"], {}).update(g.kratka)
+        if e["typ"] in g.ustawienia:
+            e["zlacza"].setdefault(projekt["definicje"][e["typ"]]["zlacza"][0]["id"], {}).update(g.ustawienia[e["typ"]])
         if e["typ"] == uklad_radia.WENTYLATOR:
             uklad_radia.przewiewna_kratka(e)
     uklad_radia.uloz(projekt)
     if g.miejsca:
-        _rozstaw(projekt, g.miejsca)
+        _rozstaw(projekt, g)
 
 
 def _zaloz_galke(projekt, e, wzor):
@@ -241,12 +224,15 @@ def _zaloz_galke(projekt, e, wzor):
     uklad_radia.zaloz_galke(e, projekt["definicje"][e["typ"]]["zlacza"][0]["id"], sr, wys, {**galka.gotowa(nazwa)[2], **zmiany})
 
 
-def _rozstaw(projekt, miejsca):
+def _rozstaw(projekt, g):
     """Panel zaprojektowany z góry; program nie układa go potem od nowa, bo rozmieszczenie jest częścią stylu."""
-    for typ, punkty in miejsca.items():
+    for typ, punkty in g.miejsca.items():
         for e, (x, y) in zip([e for e in projekt["elementy"] if e["typ"] == typ], punkty):
             uklad_radia.postaw(projekt, e, x, y)
-    uklad_radia.rozloz_szuflady(projekt, [e for e in projekt["elementy"] if pietra.pietro(projekt, e) not in (*pietra.PANELE, pietra.PLECY)])
+    if g.na_szufladzie:
+        uklad_radia.na_jednej_szufladzie(projekt, g.na_szufladzie)
+    else:
+        uklad_radia.rozloz_szuflady(projekt, [e for e in projekt["elementy"] if pietra.pietro(projekt, e) not in (*pietra.PANELE, pietra.PLECY)])
     projekt["parametry"]["radio_samouklad"] = False
 
 
@@ -258,5 +244,15 @@ def nowa(klucz, biblioteka, projekt=None, scianki=JAK_W_ZESTAWIE):
     return projekt
 
 
+def joker_z_wyboru(wybor, biblioteka, projekt=None):
+    """Joker złożony w oknie z pojedynczych wyborów, w nowym projekcie."""
+    g, projekt = joker.zestaw(wybor), projekt or pr.nowy()
+    projekt.update(nazwa=g.nazwa, wkrety=copy.deepcopy(biblioteka.wkrety))
+    wstaw(projekt, g, biblioteka)
+    return projekt
+
+
 def na_zwykly_stol(klucz):
-    return max(GOTOWE[klucz].wielkosc) <= STOL - 5.0
+    szer, wys, gl = GOTOWE[klucz].wielkosc
+    poza_profilem = PANELE_RAZEM + (KOMORA_Z_TYLU if GOTOWE[klucz].akumulator else 0.0)
+    return max(szer, wys, gl - poza_profilem) <= STOL - 5.0

@@ -3,7 +3,7 @@
 import Part
 
 from ..rdzen import moletka
-from .prymitywy import W
+from .prymitywy import W, odetchnij
 
 
 def zbuduj(dane, z0, z1):
@@ -17,8 +17,11 @@ def zbuduj(dane, z0, z1):
             sciany.append(Part.Face(Part.makePolygon(punkty + punkty[:1])))
     for rzad in (siatka[0], siatka[-1]):
         sciany.append(Part.Face(Part.makePolygon(rzad + rzad[:1])))
+    odetchnij()
     powloka = Part.makeShell(sciany)
+    odetchnij()
     powloka.sewShape()
+    odetchnij()
     s = Part.makeSolid(powloka)
     if s.Volume < 0:
         s.reverse()

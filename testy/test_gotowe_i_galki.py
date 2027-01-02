@@ -52,6 +52,8 @@ class Gotowe(unittest.TestCase):
                 self.assertAlmostEqual(w.h + 2 * w.scianka, g.wielkosc[1], delta=0.6)
                 korpus = [k.bryla() for k in plan.ksztalty if k.czesc == "korpus" and k.dzialanie == DODAJ]
                 boki = [max(b.gora[i] for b in korpus) - min(b.dol[i] for b in korpus) for i in range(3)]
+                if plan.ciecia:
+                    continue      # szeroki profil wychodzi z druku w kawałkach; ich wielkość sprawdza test_joker
                 self.assertLess(max(boki), radio_gotowe.STOL if radio_gotowe.na_zwykly_stol(klucz) else 350.0)
 
     def test_palak_miesci_sie_na_stole_drukarki(self):
@@ -63,11 +65,11 @@ class Gotowe(unittest.TestCase):
             with self.subTest(klucz):
                 q = radio_uchwyty.palak(plan, plan.szafka)
                 ramie = [a for a, _ in q.zarys()]
-                self.assertLess(max(ramie) - min(ramie), radio_uchwyty.NA_STOLE)
+                self.assertLess(max(ramie) - min(ramie), radio_uchwyty._na_stole(projekt.PARAMETRY))
                 caly = q.x1 - q.x0 + 2 * q.gr
-                self.assertEqual("palak" in plan.czesci(), caly <= radio_uchwyty.NA_STOLE)
+                self.assertEqual("palak" in plan.czesci(), caly <= radio_uchwyty._na_stole(projekt.PARAMETRY))
                 # Sama rękojeść jest prętem, który można położyć po przekątnej.
-                self.assertLess((q.x1 - q.x0 + 2 * q.r) / math.sqrt(2), radio_uchwyty.NA_STOLE)
+                self.assertLess((q.x1 - q.x0 + 2 * q.r) / math.sqrt(2), radio_uchwyty._na_stole(projekt.PARAMETRY))
 
     def test_palak_bez_preta_zostaje_w_jednym_kawalku(self):
         plan = konstrukcja.zbuduj(zestaw("polowa", radio_palak_pret="brak"))
@@ -222,7 +224,7 @@ class Obejmy(unittest.TestCase):
 
     def test_raczke_na_gorze_przykreca_sie_do_pustego_profilu(self):
         """Jej śruby wchodzą od środka, więc po wsunięciu szuflad nikt by do nich nie sięgnął."""
-        tytuly = [k.tytul for k in montaz.kroki(konstrukcja.zbuduj(zestaw("retro")))]
+        tytuly = [k.tytul for k in montaz.kroki(konstrukcja.zbuduj(zestaw("retro", radio_uchwyt="gorny", radio_boki="brak")))]
         raczka = tytuly.index("Przykręć rączkę na górze")
         self.assertLess(raczka, min(i for i, t in enumerate(tytuly) if t.startswith(("Szuflada", "Zamknij", "Wsuń szuflady"))))
 
@@ -299,7 +301,7 @@ class Scianki(unittest.TestCase):
                     self.assertGreater(do_brzegu, leb + 0.6)
 
     def test_raczka_na_gorze_ma_stopy_na_srodku_i_ustepuja_jej_tloczenia(self):
-        plan = konstrukcja.zbuduj(zestaw("retro"))
+        plan = konstrukcja.zbuduj(zestaw("retro", radio_uchwyt="gorny", radio_boki="brak"))      # już tylko w starszych projektach
         raczka = next(k.bryla() for k in plan.ksztalty if k.czesc == "rekojesc" and k.dzialanie == DODAJ)
         self.assertAlmostEqual((raczka.dol[0] + raczka.gora[0]) / 2, plan.szafka.w / 2, places=3)
         self.assertGreater(raczka.dol[2], plan.szafka.h)
@@ -326,7 +328,7 @@ class NaPanelu(unittest.TestCase):
             p = zestaw(klucz)
             self.assertEqual(p["parametry"]["radio_samouklad"], not g.miejsca, klucz)
             for typ, punkty in g.miejsca.items():
-                self.assertEqual(sum(e["typ"] == typ and pietra.pietro(p, e) in pietra.KONCE for e in p["elementy"]), len(punkty), f"{klucz}: {typ}")
+                self.assertEqual(sum(e["typ"] == typ and pietra.pietro(p, e) in pietra.PANELE for e in p["elementy"]), len(punkty), f"{klucz}: {typ}")
 
 
 class Rozlozenie(unittest.TestCase):

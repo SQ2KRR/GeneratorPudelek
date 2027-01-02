@@ -1,0 +1,224 @@
+{
+ "schemat": 2,
+ "id": "joker_lcd_7",
+ "nazwa": "Joker SDR: ekran 7″ 800×480 z dotykiem",
+ "skrot": "Ekran 7″",
+ "kategoria": "Wyświetlacze",
+ "podgrupa": "Joker SDR",
+ "opis": "Moduł LCD 7 cali ze złączem 2×20. Okno 158 × 90 mm i rozstaw otworów 175 × 102 mm są z panelu autorów Jokera.",
+ "wymiary": {
+  "otwor_od": {
+   "wartosc": 3.0,
+   "zrodlo": "zalozenie",
+   "opis": "Oś otworu od krawędzi modułu",
+   "krytyczny": true,
+   "uwaga": "Zmierz moduł. Autorzy podają tylko rozstaw otworów w panelu, bez obrysu płytki."
+  },
+  "rozstaw_x": {
+   "wartosc": 175.0,
+   "zrodlo": "model",
+   "opis": "Rozstaw otworów w poziomie"
+  },
+  "rozstaw_y": {
+   "wartosc": 102.0,
+   "zrodlo": "model",
+   "opis": "Rozstaw otworów w pionie"
+  },
+  "pcb_dl": {
+   "wartosc": "rozstaw_x + 2*otwor_od",
+   "zrodlo": "wyliczenie",
+   "opis": "Długość modułu"
+  },
+  "pcb_szer": {
+   "wartosc": "rozstaw_y + 2*otwor_od",
+   "zrodlo": "wyliczenie",
+   "opis": "Szerokość modułu"
+  },
+  "pcb_gr": {
+   "wartosc": 1.6,
+   "zrodlo": "zalozenie",
+   "opis": "Grubość laminatu"
+  },
+  "otwor_sr": {
+   "wartosc": 3.2,
+   "zrodlo": "model",
+   "opis": "Średnica otworów"
+  },
+  "ekran_x": {
+   "wartosc": "otwor_od + 7",
+   "zrodlo": "model",
+   "opis": "Okno: od lewej krawędzi modułu"
+  },
+  "ekran_y": {
+   "wartosc": "otwor_od + 8",
+   "zrodlo": "model",
+   "opis": "Okno: od dolnej krawędzi modułu"
+  },
+  "ekran_szer": {
+   "wartosc": 158.0,
+   "zrodlo": "model",
+   "opis": "Szerokość okna"
+  },
+  "ekran_wys": {
+   "wartosc": 90.0,
+   "zrodlo": "model",
+   "opis": "Wysokość okna"
+  },
+  "ekran_gr": {
+   "wartosc": 7.5,
+   "zrodlo": "zalozenie",
+   "opis": "Szkło ekranu nad laminatem",
+   "krytyczny": true,
+   "uwaga": "Od laminatu do lica szkła dotykowego. Od tej liczby zależy, czy ekran dojdzie do panelu."
+  },
+  "szklo_szer": {
+   "wartosc": 165.0,
+   "zrodlo": "zalozenie",
+   "opis": "Szerokość szkła",
+   "krytyczny": true
+  },
+  "szklo_wys": {
+   "wartosc": 100.0,
+   "zrodlo": "zalozenie",
+   "opis": "Wysokość szkła",
+   "krytyczny": true
+  },
+  "wys_dol": {
+   "wartosc": 10.0,
+   "zrodlo": "zalozenie",
+   "opis": "Elementy i taśma 2×20 za modułem",
+   "krytyczny": true,
+   "uwaga": "Taśma z wtykiem za ekranem zajmuje zwykle najwięcej. Zmierz ją wpiętą."
+  }
+ },
+ "bryly": [
+  {
+   "nazwa": "płytka",
+   "rola": "plytka",
+   "od": [
+    0,
+    0,
+    0
+   ],
+   "do": [
+    "pcb_dl",
+    "pcb_szer",
+    "pcb_gr"
+   ],
+   "barwa": "#1F4B7A"
+  },
+  {
+   "nazwa": "szkło ekranu",
+   "rola": "twarde",
+   "od": [
+    "ekran_x + ekran_szer/2 - szklo_szer/2",
+    "ekran_y + ekran_wys/2 - szklo_wys/2",
+    "pcb_gr"
+   ],
+   "do": [
+    "ekran_x + ekran_szer/2 + szklo_szer/2",
+    "ekran_y + ekran_wys/2 + szklo_wys/2",
+    "pcb_gr + ekran_gr"
+   ],
+   "barwa": "#15181C"
+  },
+  {
+   "nazwa": "elementy i taśma 2×20",
+   "rola": "twarde",
+   "od": [
+    12,
+    10,
+    "-wys_dol"
+   ],
+   "do": [
+    "pcb_dl - 12",
+    "pcb_szer - 10",
+    0
+   ],
+   "barwa": "#30353C"
+  }
+ ],
+ "otwory": [
+  {
+   "x": "otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  }
+ ],
+ "zlacza": [
+  {
+   "id": "okno",
+   "nazwa": "okno wyświetlacza",
+   "rodzaj": "okno",
+   "margines": 0.0,
+   "punkt": [
+    "ekran_x + ekran_szer/2",
+    "ekran_y + ekran_wys/2",
+    "pcb_gr + ekran_gr"
+   ],
+   "os": [
+    0,
+    0,
+    1
+   ],
+   "sciana_od_czola": 0.5,
+   "gniazdo": {
+    "ksztalt": "prostokat",
+    "szer": "ekran_szer",
+    "wys": "ekran_wys",
+    "r": 1.0
+   },
+   "szklo": {
+    "szer": "szklo_szer",
+    "wys": "szklo_wys",
+    "dotyk": 1
+   }
+  }
+ ],
+ "strefy": [],
+ "przylacza": [
+  {
+   "id": "srodek",
+   "nazwa": "taśma 2×20",
+   "punkt": [
+    "pcb_dl/2",
+    "pcb_szer/2",
+    "-wys_dol"
+   ]
+  }
+ ],
+ "mocowanie": {
+  "rodzaj": "wsporniki",
+  "mozliwe": [
+   "wsporniki",
+   "slupki",
+   "brak"
+  ],
+  "odstep": 0.5,
+  "montaz": "pokrywa",
+  "wkret": "wkret_2x10",
+  "podpory": []
+ },
+ "nakladki": {},
+ "zdjecia": [],
+ "uwagi": [
+  "Okno i rozstaw otworów pochodzą z rysunku FrontPanel-7 autorów Jokera SP9DK i SP9LVZ.",
+  "Obrys modułu, grubość szkła i miejsce za ekranem są założeniem; autorzy ich nie podają. Zmierz swój moduł.",
+  "Ekran 7″ potrzebuje 5 V na wyprowadzeniu 18 złącza 2×20 (opis Joker 31)."
+ ]
+}

@@ -20,8 +20,8 @@ NAZWY = {"korpus": T("Korpus"), "pokrywa": T("Pokrywa"), "uszczelka": T("Uszczel
          "pokrywa_przod": T("Panel przedni"), "pokrywa_tyl": T("Panel tylny"), "uszczelka_przod": T("Uszczelka TPU panelu przedniego"), "uszczelka_tyl": T("Uszczelka TPU panelu tylnego"),
          "nozki": T("Nóżki TPU"), "podpora": T("Składana podpórka"), "kablak": T("Kabłąk"), "palak": T("Pałąk z rękojeścią"), "chwyt_palaka": T("Rękojeść pałąka"), "rekojesc": T("Rączka na górze"), "owijka": T("Owijka rączki TPU"), "uszczelka_raczek": T("Podkładki TPU pod rączki")}
 NUMEROWANE = {"raczka": T("Rączka {0}"), "ramie_palaka": T("Ramię pałąka {0}"), "pokretlo": T("Pokrętło śruby {0}")}
-PREFIKSY = {"oprawa": T("Ramka szybki"), "polka": T("Półka"), "ramka": T("Ramka"), "listwa": T("Listwy dociskowe"), "zatyczka": T("Zatyczka TPU"), "klapka": T("Klapka przycisku TPU"), "galka": T("Gałka"), "swiatlowod": T("Światłowód"), "popychacz": T("Przycisk"), "pierscien": T("Pierścień"),
-            "szybka": T("Szybka"), "uszczelka_szybki": T("Uszczelka szybki TPU"), "uszczelka_zlacza": T("Uszczelka złącza TPU"), "podkladka": T("Podkładka dławika TPU"),
+PREFIKSY = {"oprawa": T("Ramka szybki"), "polka": T("Półka"), "ramka": T("Ramka"), "listwa": T("Listwy dociskowe"), "tabliczka": T("Tabliczka z logo"), "zatyczka": T("Zatyczka TPU"), "klapka": T("Klapka przycisku TPU"), "galka": T("Gałka"), "swiatlowod": T("Światłowód"), "popychacz": T("Przycisk"), "pierscien": T("Pierścień"),
+            "szybka": T("Szybka"), "uszczelka_szybki": T("Uszczelka szybki TPU"), "uszczelka_ekranu": T("Uszczelka ekranu TPU"), "uszczelka_zlacza": T("Uszczelka złącza TPU"), "podkladka": T("Podkładka dławika TPU"),
             "wkladka": T("Wkładka okienka"), "koszyk": T("Podstawa"), "obejma": T("Obejma"), "sanki": T("Sanki"), "dystans": T("Wkładka do szyn"), "tulejki": T("Tulejki"), "glosnik": T("Pierścień głośnika"), "uszczelka_glosnika": T("Uszczelka głośnika TPU"), "opona": T("Opona gałki TPU"), "korbka": T("Korbka gałki"), "wskaznik": T("Wskaźnik gałki"),
             "kolnierz_galki": T("Obejma pod gałką"), "ramka_glosnika": T("Oprawa kratki"), "swiecace_luki": T("Świecące łuki"), "swiecacy_znak": T("Świecący znak gałki")}
 SZUFLADOWE = {"szuflada": T("Szuflada {0}"), "uchwyt": T("Gałka szuflady {0}")}
@@ -36,6 +36,7 @@ class Zespol:
     raport: object = None
     faktury: dict = field(default_factory=dict)     # klucz → SiatkaCzesci części z fakturą
     kontrola: list = field(default_factory=list)    # (opis, objętość, czy dobrze)
+    na_stole: list = field(default_factory=list)    # (nazwa pliku, granice) części z ostatniego eksportu
 
 
 def rodzaj_czesci(prefiks):
@@ -86,10 +87,15 @@ def kroki(projekt, zespol):
     yield 0.40, "pokrywa"
     czesci["pokrywa"] = obudowa.pokrywa(plan, uwagi)
     yield 0.65, T("części dodatkowe")
-    _dodatkowe(plan, czesci)
+    for nazwa, s in _dodatkowe(plan):
+        czesci[nazwa] = s
+        yield 0.65, nazwa_czesci(nazwa, plan.projekt).lower()
+    p = plan.p
+    if p["narozniki_tpu"] and p["polozenie_srub"] == "wewnatrz" and p["rodzaj_pokrywy"] != "wsuwana":
+        czesci["narozniki"] = obudowa.narozniki_tpu(plan, czesci["korpus"], czesci["pokrywa"])
     czesci.update(galki_luzem(plan))
     yield 0.78, T("kontrola zderzeń brył")
-    zespol.kontrola = kontrola(plan, czesci)
+    yield from _kontrola_krokami(plan, zespol, czesci, 0.78, 0.85)
     yield from _faktury(plan, zespol, uwagi)
     yield 0.98, "raport"
     plan.uwagi += uwagi + _przenikania(zespol)
@@ -142,7 +148,7 @@ def _kroki_rury(plan, zespol):
     _koszyki(plan, czesci)
     czesci.update(galki_luzem(plan))
     yield 0.75, T("kontrola zderzeń brył")
-    zespol.kontrola = kontrola(plan, rura.bez_zwojow(plan, czesci))
+    yield from _kontrola_krokami(plan, zespol, rura.bez_zwojow(plan, czesci), 0.75, 0.85)
     yield from _opony_ze_wzorem(plan, zespol, uwagi)
     yield 0.98, "raport"
     plan.uwagi += uwagi + _przenikania(zespol)
@@ -158,7 +164,9 @@ def _kroki_szafki(plan, zespol):
         nazwa = f"szuflada_{q.nr}"
         yield 0.15 + 0.65 * i / ile, nazwa_czesci(nazwa, plan.projekt).lower()
         czesci[nazwa] = szafka.szuflada(plan, q)
-        czesci.update({n: szafka.czesc_szuflady(q, n) for n in q.plan.czesci()})
+        for n in q.plan.czesci():
+            yield 0.15 + 0.65 * i / ile, nazwa_czesci(n, plan.projekt).lower()
+            czesci[n] = szafka.czesc_szuflady(q, n)
     if plan.szafka.wspolna:
         czesci["pokrywa_szafki"] = szafka.pokrywa(plan)
     if "tyl_szafki" in plan.czesci():
@@ -166,7 +174,7 @@ def _kroki_szafki(plan, zespol):
     _koszyki(plan, czesci)
     czesci.update(galki_luzem(plan))
     yield 0.82, T("kontrola zderzeń brył")
-    zespol.kontrola = kontrola(plan, czesci)
+    yield from _kontrola_krokami(plan, zespol, czesci, 0.82, 0.85)
     uwagi = []
     yield from _opony_ze_wzorem(plan, zespol, uwagi)
     yield 0.98, "raport"
@@ -182,18 +190,23 @@ def _kroki_radia(plan, zespol):
     czesci["korpus"] = radio.korpus(plan, uwagi)
     for i, (nr, panel) in enumerate(wym.panele.items()):
         yield 0.35 + 0.06 * i, pietra.opis(plan.projekt, nr).lower()
-        czesci.update(_czesci_panelu(plan, panel, uwagi))
+        for nazwa, s in _czesci_panelu(plan, panel, uwagi):
+            czesci[nazwa] = s
+            yield 0.35 + 0.06 * i, nazwa_czesci(nazwa, plan.projekt).lower()
     for i, q in enumerate(wym.pietra):
         nazwa = f"szuflada_{q.nr}"
         yield 0.70 + 0.1 * i / len(wym.pietra), nazwa_czesci(nazwa, plan.projekt).lower()
         czesci[nazwa] = szafka.szuflada(plan, q)
-        czesci.update({n: szafka.czesc_szuflady(q, n) for n in q.plan.czesci()})
+        for n in q.plan.czesci():
+            yield 0.70 + 0.1 * i / len(wym.pietra), nazwa_czesci(n, plan.projekt).lower()
+            czesci[n] = szafka.czesc_szuflady(q, n)
     for nazwa in radio.osobne(plan):
+        yield 0.80, nazwa_czesci(nazwa, plan.projekt).lower()
         czesci[nazwa] = szafka.czesc(plan, nazwa)
     _koszyki(plan, czesci, uwagi=uwagi)
     czesci.update(galki_luzem(plan))
     yield 0.82, T("kontrola zderzeń brył")
-    zespol.kontrola = kontrola(plan, czesci)
+    yield from _kontrola_krokami(plan, zespol, czesci, 0.82, 0.85)
     yield from _faktury(plan, zespol, uwagi)
     yield 0.98, "raport"
     plan.uwagi += uwagi + _przenikania(zespol)
@@ -202,14 +215,12 @@ def _kroki_radia(plan, zespol):
 
 
 def _czesci_panelu(plan, panel, uwagi, wybrane=lambda nazwa: True):
-    """Pokrywa pudełka z tym, co do niej należy, we współrzędnych radiostacji."""
-    nr, czesci = panel.nazwa, {}
+    """Generator par (nazwa, bryła): pokrywa pudełka z tym, co do niej należy, we współrzędnych radiostacji."""
+    nr = panel.nazwa
     if nr in pietra.KONCE and wybrane("pokrywa"):
-        czesci[f"pokrywa_{nr}"] = radio.pokrywa(plan, panel, uwagi)
-    osobne = {}
-    _dodatkowe(panel.plan, osobne, wybrane)
-    czesci.update({f"uszczelka_{nr}" if n == "uszczelka" else n: radio.na_miejsce(s, panel.uklad) for n, s in osobne.items()})
-    return czesci
+        yield f"pokrywa_{nr}", radio.pokrywa(plan, panel, uwagi)
+    for n, s in _dodatkowe(panel.plan, wybrane):
+        yield f"uszczelka_{nr}" if n == "uszczelka" else n, radio.na_miejsce(s, panel.uklad)
 
 
 def _przenikania(zespol):
@@ -252,17 +263,18 @@ def _opony_ze_wzorem(plan, zespol, uwagi):
         uwagi.append(("ostrzezenie", "", T("wzór na oponie gałki wymaga biblioteki numpy, której nie ma w tym FreeCAD; opona została gładka")))
 
 
-def _dodatkowe(plan, czesci, wybrane=lambda nazwa: True):
+def _dodatkowe(plan, wybrane=lambda nazwa: True):
+    """Generator par (nazwa, bryła), żeby między jedną częścią a drugą okno mogło się odświeżyć."""
     p = plan.p
     if p["uszczelnienie"]:
-        czesci["uszczelka"] = uszczelki.obwodowa(plan, konstrukcja.os_uszczelki(plan))
+        yield "uszczelka", uszczelki.obwodowa(plan, konstrukcja.os_uszczelki(plan))
     for z in (z for z in plan.zlacza() if z.rodzaj == "okno" and z.element in plan.oprawy):
-        czesci[f"uszczelka_szybki_{z.element}"] = uszczelki.szybki(plan.oprawy[z.element], wyprowadzenia.uklad_zlacza(z))
+        yield f"uszczelka_szybki_{z.element}", uszczelki.szybki(plan.oprawy[z.element], wyprowadzenia.uklad_zlacza(z))
     for nazwa in filter(wybrane, plan.czesci()):
-        czesci[nazwa] = obudowa.czesc_dodatkowa(plan, nazwa)
-    _koszyki(plan, czesci, wybrane)
-    if "korpus" in czesci and p["narozniki_tpu"] and p["polozenie_srub"] == "wewnatrz" and p["rodzaj_pokrywy"] != "wsuwana":
-        czesci["narozniki"] = obudowa.narozniki_tpu(plan, czesci["korpus"], czesci["pokrywa"])
+        yield nazwa, obudowa.czesc_dodatkowa(plan, nazwa)
+    koszyki = {}
+    _koszyki(plan, koszyki, wybrane)
+    yield from koszyki.items()
 
 
 def _koszyki(plan, czesci, wybrane=lambda nazwa: True, uwagi=None):
@@ -303,23 +315,36 @@ def tylko_tpu(projekt):
     if z.plan.szafka:
         z.czesci.update({n: szafka.czesc_szuflady(q, n) for q in z.plan.szafka.pietra for n in q.plan.czesci() if material(n) == "TPU"})
         return z
-    _dodatkowe(z.plan, z.czesci, lambda nazwa: material(nazwa) == "TPU")
+    z.czesci.update(_dodatkowe(z.plan, lambda nazwa: material(nazwa) == "TPU"))
     return z
 
 
 # ------------------------------------------------------------------ kontrola na bryłach
 
+def _kontrola_krokami(plan, zespol, czesci, od, do):
+    """Par jest kilkaset i razem trwają kilkadziesiąt sekund; bez przerw system uznałby FreeCAD za zawieszony i zaproponował jego zamknięcie."""
+    pary = _pary(plan, czesci)
+    zespol.kontrola = []
+    for i, (opis, a, b) in enumerate(pary, 1):
+        zespol.kontrola.append(_para(opis, a, b))
+        yield od + (do - od) * i / len(pary), T("kontrola zderzeń brył: {0} z {1}").format(i, len(pary))
+
+
 def kontrola(plan, czesci):
     """Wspólna objętość części między sobą i z podzespołami; elastyczne pomijamy, bo z założenia są ściśnięte."""
+    return [_para(*q) for q in _pary(plan, czesci)]
+
+
+def _pary(plan, czesci):
     sztywne = {k: _Bryla(s) for k, s in czesci.items() if material(k) != "TPU"}
-    wynik = [_para(nazwa_czesci(a, plan.projekt) + T(" i ") + nazwa_czesci(b, plan.projekt), sztywne[a], sztywne[b])
+    wynik = [(nazwa_czesci(a, plan.projekt) + T(" i ") + nazwa_czesci(b, plan.projekt), sztywne[a], sztywne[b])
              for i, a in enumerate(sztywne) for b in list(sztywne)[i + 1:] if not _skrecone(plan, a, b)]
     for u in plan.umieszczone.values():
         model = [_Bryla(s) for s in elementy.model(u)[0]]
         for klucz, s in sztywne.items():
             if klucz in (f"galka_{u.id}", f"swiatlowod_{u.id}", f"wskaznik_{u.id}", f"swiecacy_znak_{u.id}"):
                 continue      # gałka jest wciśnięta na oś, a światłowód sam jest tym elementem
-            wynik.append(_para(nazwa_czesci(klucz, plan.projekt) + T(" i ") + u.e['nazwa'], s, model))
+            wynik.append((nazwa_czesci(klucz, plan.projekt) + T(" i ") + u.e['nazwa'], s, model))
     return wynik
 
 

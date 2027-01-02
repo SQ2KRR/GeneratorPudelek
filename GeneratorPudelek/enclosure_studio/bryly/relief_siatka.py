@@ -18,7 +18,7 @@ import numpy as np
 import Part
 
 from ..rdzen import faktury, powierzchnie, relief
-from .prymitywy import BLAD_JADRA
+from .prymitywy import BLAD_JADRA, odetchnij
 from enclosure_studio.jezyk import T
 
 ODCHYLKA, KAT = 0.05, 0.2           # ta sama dokładność łuków co przy zwykłym eksporcie
@@ -128,7 +128,9 @@ def _trianguluj(petle, uv):
         p = [App.Vector(*uv[i], 0.0) for i in petla]
         druty.append(Part.makePolygon(p + p[:1]))
     try:
+        odetchnij()
         sciana = Part.makeFace(druty, "Part::FaceMakerBullseye")
+        odetchnij()
         punkty, trojkaty = sciana.tessellate(1.0)
     except BLAD_JADRA as blad:
         raise BladReliefu(T("nie udało się wypełnić gładkiego pasa: {0}").format(blad)) from blad

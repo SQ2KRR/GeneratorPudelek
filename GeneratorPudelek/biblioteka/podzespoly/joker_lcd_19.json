@@ -1,0 +1,222 @@
+{
+ "schemat": 2,
+ "id": "joker_lcd_19",
+ "nazwa": "Joker SDR: płytka Display z ekranem 1,9″",
+ "skrot": "Ekran 1,9″",
+ "kategoria": "Wyświetlacze",
+ "podgrupa": "Joker SDR",
+ "opis": "Płytka Display Panel z pierwszej wersji Jokera i wpięty w nią T-Display-S3. Okno 44 × 25 mm i otwory 82 × 47 mm są z panelu autorów.",
+ "wymiary": {
+  "pcb_dl": {
+   "wartosc": 90.0,
+   "zrodlo": "model",
+   "opis": "Długość płytki"
+  },
+  "pcb_szer": {
+   "wartosc": 55.0,
+   "zrodlo": "model",
+   "opis": "Szerokość płytki"
+  },
+  "pcb_gr": {
+   "wartosc": 1.6,
+   "zrodlo": "zalozenie",
+   "opis": "Grubość laminatu"
+  },
+  "otwor_od": {
+   "wartosc": 4.0,
+   "zrodlo": "model",
+   "opis": "Oś otworu od krawędzi"
+  },
+  "otwor_sr": {
+   "wartosc": 3.0,
+   "zrodlo": "model",
+   "opis": "Średnica otworów"
+  },
+  "okno_x": {
+   "wartosc": 25.0,
+   "zrodlo": "model",
+   "opis": "Okno: od lewej krawędzi płytki"
+  },
+  "okno_y": {
+   "wartosc": 15.0,
+   "zrodlo": "model",
+   "opis": "Okno: od dolnej krawędzi płytki"
+  },
+  "ekran_szer": {
+   "wartosc": 44.0,
+   "zrodlo": "model",
+   "opis": "Szerokość okna"
+  },
+  "ekran_wys": {
+   "wartosc": 25.0,
+   "zrodlo": "model",
+   "opis": "Wysokość okna"
+  },
+  "ekran_gr": {
+   "wartosc": 14.0,
+   "zrodlo": "zalozenie",
+   "opis": "Lico wyświetlacza nad laminatem",
+   "krytyczny": true,
+   "uwaga": "Zmierz od płytki Display Panel do szybki T-Display-S3 wpiętego w gniazda."
+  },
+  "modul_szer": {
+   "wartosc": 62.0,
+   "zrodlo": "karta",
+   "opis": "Długość T-Display-S3"
+  },
+  "modul_wys": {
+   "wartosc": 26.0,
+   "zrodlo": "karta",
+   "opis": "Szerokość T-Display-S3"
+  },
+  "wys_dol": {
+   "wartosc": 12.0,
+   "zrodlo": "zalozenie",
+   "opis": "Złącza i luty za płytką",
+   "krytyczny": true
+  }
+ },
+ "bryly": [
+  {
+   "nazwa": "płytka",
+   "rola": "plytka",
+   "od": [
+    0,
+    0,
+    0
+   ],
+   "do": [
+    "pcb_dl",
+    "pcb_szer",
+    "pcb_gr"
+   ],
+   "barwa": "#6B2D8C"
+  },
+  {
+   "nazwa": "T-Display-S3",
+   "rola": "twarde",
+   "od": [
+    "okno_x + ekran_szer/2 - modul_szer/2",
+    "okno_y + ekran_wys/2 - modul_wys/2",
+    "pcb_gr"
+   ],
+   "do": [
+    "okno_x + ekran_szer/2 + modul_szer/2",
+    "okno_y + ekran_wys/2 + modul_wys/2",
+    "pcb_gr + ekran_gr"
+   ],
+   "barwa": "#15181C"
+  },
+  {
+   "nazwa": "złącza i luty",
+   "rola": "twarde",
+   "od": [
+    9,
+    3,
+    "-wys_dol"
+   ],
+   "do": [
+    "pcb_dl - 9",
+    "pcb_szer - 3",
+    0
+   ],
+   "barwa": "#30353C"
+  }
+ ],
+ "otwory": [
+  {
+   "x": "otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  }
+ ],
+ "zlacza": [
+  {
+   "id": "okno",
+   "nazwa": "okno wyświetlacza",
+   "rodzaj": "okno",
+   "margines": 0.0,
+   "punkt": [
+    "okno_x + ekran_szer/2",
+    "okno_y + ekran_wys/2",
+    "pcb_gr + ekran_gr"
+   ],
+   "os": [
+    0,
+    0,
+    1
+   ],
+   "sciana_od_czola": 0.5,
+   "gniazdo": {
+    "ksztalt": "prostokat",
+    "szer": "ekran_szer",
+    "wys": "ekran_wys",
+    "r": 1.0
+   }
+  }
+ ],
+ "strefy": [],
+ "przylacza": [
+  {
+   "id": "srodek",
+   "nazwa": "przewody",
+   "punkt": [
+    "pcb_dl/2",
+    "pcb_szer/2",
+    "-wys_dol"
+   ]
+  }
+ ],
+ "mocowanie": {
+  "rodzaj": "wsporniki",
+  "mozliwe": [
+   "wsporniki",
+   "slupki",
+   "brak"
+  ],
+  "odstep": 0.5,
+  "montaz": "pokrywa",
+  "wkret": "wkret_2x10",
+  "podpory": []
+ },
+ "wariant": "LILYGO",
+ "warianty_nazwa": "Płytka z ekranem",
+ "warianty": [
+  {
+   "nazwa": "LILYGO",
+   "wymiary": {
+    "modul_szer": 62.0,
+    "modul_wys": 26.0
+   }
+  },
+  {
+   "nazwa": "WROOM",
+   "wymiary": {
+    "modul_szer": 65.0,
+    "modul_wys": 32.0
+   }
+  }
+ ],
+ "nakladki": {},
+ "zdjecia": [],
+ "uwagi": [
+  "Płytka z modułem WROOM nie ma jednego producenta. Obrys 65 × 32 mm to największa znaleziona odmiana; zmierz swoją.",
+  "Obrys płytki i otwory są z plików Gerber, a okno z rysunku FrontPanel autorów Jokera SP9DK i SP9LVZ.",
+  "Wysokość wyświetlacza nad płytką i miejsce za nią są założeniem. Zmierz swoją płytkę."
+ ]
+}

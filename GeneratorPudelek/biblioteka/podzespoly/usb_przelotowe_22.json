@@ -1,0 +1,158 @@
+{
+ "schemat": 2,
+ "id": "usb_przelotowe_22",
+ "nazwa": "Gniazdo USB przelotowe Ø22 mm",
+ "skrot": "USB Ø22",
+ "kategoria": "Złącza panelowe",
+ "podgrupa": "Zasilanie",
+ "opis": "Okrągłe gniazdo USB-C albo USB-A na nakrętkę, z gniazdem także od środka. Pasuje do otworów Ø22 z tylnego panelu Jokera.",
+ "wymiary": {
+  "gwint": {
+   "wartosc": 22.0,
+   "zrodlo": "zalozenie",
+   "opis": "Średnica gwintu",
+   "krytyczny": true
+  },
+  "otwor_sr": {
+   "wartosc": "gwint + 0.3",
+   "zrodlo": "wyliczenie",
+   "opis": "Otwór w ściance"
+  },
+  "gwint_dl": {
+   "wartosc": 12.0,
+   "zrodlo": "zalozenie",
+   "opis": "Długość gwintu od lica korpusu"
+  },
+  "korpus_sr": {
+   "wartosc": 26.0,
+   "zrodlo": "zalozenie",
+   "opis": "Średnica korpusu za ścianką"
+  },
+  "tyl": {
+   "wartosc": 40.0,
+   "zrodlo": "zalozenie",
+   "opis": "Głębokość za ścianką z wtykiem przewodu",
+   "krytyczny": true
+  },
+  "nakretka_sr": {
+   "wartosc": 30.0,
+   "zrodlo": "zalozenie",
+   "opis": "Nakrętka po narożnikach"
+  },
+  "nakretka_gr": {
+   "wartosc": 4.0,
+   "zrodlo": "zalozenie",
+   "opis": "Grubość nakrętki z podkładką"
+  },
+  "panel_max": {
+   "wartosc": "gwint_dl - nakretka_gr - 0.3",
+   "zrodlo": "wyliczenie",
+   "opis": "Największa grubość ścianki pod nakrętką"
+  },
+  "wneka_gl": {
+   "wartosc": 0,
+   "zrodlo": "zalozenie",
+   "opis": "Głębokość wgłębienia (0 = tylko gdy konieczne)"
+  }
+ },
+ "bryly": [
+  {
+   "nazwa": "korpus",
+   "rola": "twarde",
+   "od": [
+    "-(korpus_sr)/2",
+    "-(korpus_sr)/2",
+    "-tyl"
+   ],
+   "do": [
+    "(korpus_sr)/2",
+    "(korpus_sr)/2",
+    0
+   ],
+   "barwa": "#23272C",
+   "ksztalt": "walec",
+   "os": 2
+  },
+  {
+   "nazwa": "gwint",
+   "rola": "przelotowe",
+   "od": [
+    "-(gwint)/2",
+    "-(gwint)/2",
+    0
+   ],
+   "do": [
+    "(gwint)/2",
+    "(gwint)/2",
+    "gwint_dl"
+   ],
+   "barwa": "#C9CDD2",
+   "ksztalt": "walec",
+   "os": 2
+  }
+ ],
+ "otwory": [],
+ "zlacza": [
+  {
+   "rodzaj": "sterowanie",
+   "panelowe": true,
+   "punkt": [
+    0,
+    0,
+    0
+   ],
+   "os": [
+    0,
+    0,
+    1
+   ],
+   "sciana_od_czola": 0,
+   "wtyk_od_czola": 0,
+   "id": "panel",
+   "nazwa": "gniazdo USB",
+   "gniazdo": {
+    "ksztalt": "okrag",
+    "srednica": "otwor_sr"
+   },
+   "wtyczka": {
+    "ksztalt": "okrag",
+    "srednica": 20.0,
+    "dlugosc": 45
+   },
+   "panel": {
+    "nakretka_sr": "nakretka_sr",
+    "nakretka_gr": "nakretka_gr",
+    "panel_max": "panel_max",
+    "wneka_gl": "wneka_gl"
+   }
+  }
+ ],
+ "strefy": [],
+ "przylacza": [
+  {
+   "id": "nozki",
+   "nazwa": "wyprowadzenia",
+   "punkt": [
+    0,
+    0,
+    "-tyl"
+   ]
+  }
+ ],
+ "plaszczyzna_montazu": 0,
+ "montaz_opis": "Włóż od środka i dokręć nakrętkę z zewnątrz",
+ "mocowanie": {
+  "rodzaj": "brak",
+  "mozliwe": [
+   "brak"
+  ],
+  "odstep": 0.0,
+  "montaz": "pokrywa"
+ },
+ "nakladki": {},
+ "zdjecia": [],
+ "uwagi": [
+  "Model parametryczny typowego elementu, nie pomiar konkretnego: zmierz swój i wpisz wymiary oznaczone jako niepewne."
+ ],
+ "panel_radia": "tyl"
+}

@@ -4,7 +4,7 @@ Otwór wynika z położenia złącza, nie z osobnych współrzędnych: przesuni�
 płytki zawsze przesuwa też jej wyprowadzenie.
 """
 
-from . import akumulator, dioda, gniazdo_anteny, klapka, kratka, oprawa, pancerz, przycisk, sterowanie, uszczelka_zlacza, uszczelki_otworow
+from . import akumulator, dioda, ekran_dotykowy, gniazdo_anteny, klapka, kratka, oprawa, pancerz, przycisk, sterowanie, tabliczka, uszczelka_zlacza, uszczelki_otworow
 from .ksztalty import DODAJ, OTWOR, pryzmat, pudlo, walec
 from .przestrzen import BOCZNE, SCIANY, Uklad, iloczyn, uklad_osi, wektorowy
 from enclosure_studio.jezyk import T
@@ -19,7 +19,7 @@ TRYBY = {
     "zatyczka": T("Otwór z zatyczką TPU"), "wewnatrz": T("Wtyczka w środku obudowy"), "przycisk": T("Drukowany przycisk"), "brak": T("Bez otworu"),
     "przeswit": T("Prześwit przez cienką pokrywę"), "swiatlowod": T("Światłowód"), "okienko": T("Okienko"),
 }
-TRYBY_RODZAJU = {"okno": ("auto", "brak"), "dostep": ("auto", "przycisk", "brak"), "sterowanie": ("auto", "brak"), "dlawik": ("auto", "brak"), "antena": ("auto", "brak"), "glosnik": ("auto", "brak"),
+TRYBY_RODZAJU = {"okno": ("auto", "brak"), "dostep": ("auto", "przycisk", "brak"), "sterowanie": ("auto", "brak"), "dlawik": ("auto", "brak"), "antena": ("auto", "brak"), "glosnik": ("auto", "brak"), "tabliczka": ("auto", "brak"),
                 "dioda": ("brak", "przeswit", "swiatlowod", "okienko", "auto")}
 
 
@@ -67,6 +67,9 @@ def otwory(p, z, granice, wkrety=None, zlacza=()):
     if z.rodzaj == kratka.RODZAJ:
         czesc, grubosc = _czesc_i_grubosc(p, z)
         return kratka.otwory(p, z, *licowania(z, granice, grubosc), czesc, uklad_zlacza(z), wkrety)
+    if z.rodzaj == tabliczka.RODZAJ:
+        czesc, grubosc = _czesc_i_grubosc(p, z)
+        return tabliczka.otwory(z, *licowania(z, granice, grubosc), czesc, uklad_zlacza(z))
     if z.rodzaj == "sterowanie":
         czesc, grubosc = _czesc_i_grubosc(p, z)
         return _sterowanie(p, z, *licowania(z, granice, grubosc), czesc, uklad_zlacza(z))
@@ -187,6 +190,9 @@ def _okno(p, z, granice):
     u, m = uklad_zlacza(z), margines_okna(p, z)
     if z.szklo and (z.gniazdo["szer"] + 2 * m > z.szklo["szer"] + 0.01 or z.gniazdo["wys"] + 2 * m > z.szklo["wys"] + 0.01):
         uwagi.append(("ostrzezenie", T("{0}: okno {1:.1f} × {2:.1f} mm jest większe od szkła {3:.1f} × {4:.1f} mm; zmniejsz margines okna przy tym wyświetlaczu").format(z.nazwa, z.gniazdo['szer'] + 2 * m, z.gniazdo['wys'] + 2 * m, z.szklo['szer'], z.szklo['wys'])))
+    if ekran_dotykowy.dotykowy(z):
+        ksztalty, dodatkowe = ekran_dotykowy.otwory(p, z, m, wew, zew, u)
+        return ksztalty, uwagi + dodatkowe
     if oprawa.uzywana(p):
         return [], uwagi      # kieszeń i ramka zależą od rowka pod pokrywą, więc buduje je plan
     ramka = p["ramka_okna_wys"] if p["ramka_okna"] else 0.0

@@ -17,6 +17,7 @@ Masz już swoje płytki i gałki na planszy? Zaznacz **Zostaw moje elementy, zmi
 
 | Grupa | Co w niej jest |
 |---|---|
+| Joker SDR, ekrany od 1,9 do 7 cali | Dziesięć płaskich zestawów do polskiego transceivera. Opis: [Joker SDR](JOKER_SDR.md) |
 | Płaskie, z akumulatorem z tyłu | Parkside albo DeWalt w tylnym narożu, obok skrzynka na złącza i radiator. Opis: [płaska radiostacja](AKUMULATOR.md#płaska-radiostacja) |
 | Nowoczesna, retro, wojskowa i biurkowa | Niska czarna ze świecącymi łukami, oliwkowa z miernikiem wskazówkowym i rączką na górze, zielona z osłonami i klawiaturą, szeroka niebieska z dwunastoma pokrętłami |
 | Szczelne, ze wzorem na ściankach | Zamiast żeber wzór, taki sam jak na gumie gałek. Uszczelki TPU na panelach, gniazdach i gałkach |
@@ -24,7 +25,7 @@ Masz już swoje płytki i gałki na planszy? Zaznacz **Zostaw moje elementy, zmi
 | Z głośnikiem z przodu i wentylatorami | Szczeliny po bokach i dwa albo trzy wentylatory 12 V z tyłu. Nie są szczelne, bo przechodzi przez nie powietrze |
 | Do kompletu | Wzmacniacz mocy, skrzynka antenowa, głośnik zewnętrzny i zasilacz do biurkowej |
 
-Biurkowa, XL i XXL potrzebują stołu ok. 350 mm; przypomina o tym napis pod obrazkiem. Pozostałe mieszczą się na stole 256 mm.
+Biurkowa, XL i XXL potrzebują stołu ok. 350 mm albo zaznaczonego pola **Dziel szeroką obudowę na kawałki**. Pozostałe mieszczą się na stole 256 mm.
 
 ## Widoki i rysunek złożeniowy
 
@@ -96,7 +97,7 @@ Radiostacja z wentylatorem nie będzie szczelna. Gdy włączysz uszczelnienie, p
 
 Pałąk obraca się na bokach co 15°. Na dole podpiera przód, u góry jest rękojeścią. Położenia pilnują zęby na tarczach, a śruba tylko je dociska, więc nie złoży się pod ciężarem.
 
-- **Druk:** pałąk jest o ok. 50 mm szerszy niż radiostacja. Gdy nie zmieści się na stole 256 mm, program dzieli go na dwa ramiona i rękojeść, a skręca je pręt gwintowany. Wybór zmienisz w trybie **Zaawansowany**, w polu **Druk pałąka**.
+- **Druk:** pałąk jest o ok. 50 mm szerszy niż radiostacja. Gdy nie zmieści się na stole Twojej drukarki, program dzieli go na dwa ramiona i rękojeść, a skręca je pręt gwintowany. Wybór zmienisz w trybie **Zaawansowany**, w polu **Druk pałąka**.
 - **Zdejmowanie:** odkręć dwa pokrętła i rozchyl ramiona.
 - **Zmiana położenia:** poluzuj oba pokrętła o dwa obroty, przestaw i dokręć, aż zęby wejdą do końca.
 - **Stal w rękojeści:** pręt M6 albo M8 skręca oba ramiona. Gdy tworzywo pęknie, radiostacja dalej wisi na stali. Zostaw go włączonego.

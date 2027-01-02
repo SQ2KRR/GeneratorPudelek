@@ -249,13 +249,21 @@ def pokoloruj_element(obj):
     if obj.Klucz.startswith("p"):
         v.ShapeColor = (0.76, 0.25, 0.22)
         return
-    _, barwy = elementy.model(zespol_dla(obj.Zrodlo.Projekt).plan.umieszczone[obj.Klucz])
+    bryly, barwy = elementy.model(zespol_dla(obj.Zrodlo.Projekt).plan.umieszczone[obj.Klucz])
     # Czwarta składowa znaczy co innego w różnych wersjach FreeCAD, więc bierzemy ją z bieżącej barwy.
     krycie = v.ShapeColor[3]
-    kolory = [(*_rgb(b), krycie) for s, b in zip(obj.Shape.Solids, barwy) for _ in s.Faces]
+    kolory = kolory_scian(bryly, barwy, krycie)
+    # Pusta lista kolorów zamyka FreeCAD z Flatpaka bez ostrzeżenia, a element bez własnej bryły (np. tabliczka na logo) właśnie taką by dał.
+    if not kolory or len(kolory) != len(obj.Shape.Faces):
+        return
     v.DisplayMode = "Flat Lines"
     v.LineWidth = 1.0
     v.DiffuseColor = kolory
+
+
+def kolory_scian(bryly, barwy, krycie):
+    """Po jednym kolorze na każdą ścianę, także gdy jedna pozycja modelu składa się z kilku brył."""
+    return [(*_rgb(b), krycie) for s, b in zip(bryly, barwy) for _ in s.Faces]
 
 
 def _rgb(szesnastkowo):

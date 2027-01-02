@@ -9,7 +9,7 @@ import datetime
 
 import FreeCAD as App
 
-from ..bryly import odcisk, zespol as zs
+from ..bryly import odcisk, prymitywy, zespol as zs
 from ..dokument import eksport, srodowisko, zapis
 from ..rdzen import biblioteka as bib
 from ..rdzen import galki, konstrukcja, kreator, na_wprost, pietra, projekt as pr, radio, trasowanie, uklad_auto, uklad_pieter, uklad_radia, uklad_rury, umieszczenie, walidacja, wielkosc, wydruki
@@ -539,6 +539,7 @@ class Sesja(QtCore.QObject):
         for ulamek, opis in zs.kroki(projekt, zespol):
             yield 0.85 * ulamek, opis
         zapis.zastosuj(self.doc, projekt, zespol)
+        prymitywy.odetchnij()      # dokument jest już zmieniony, więc w tym miejscu nie wolno dać się przerwać
         self.zastosowany, self.zespol, self.raport = projekt, zespol, zespol.raport
         self.zastosowano.emit()
         yield 1.0, "gotowe"

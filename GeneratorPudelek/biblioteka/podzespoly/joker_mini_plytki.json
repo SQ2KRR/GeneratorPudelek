@@ -1,0 +1,284 @@
+{
+ "schemat": 2,
+ "id": "joker_mini_plytki",
+ "nazwa": "Joker Mini i Mikro: dwie małe płytki",
+ "skrot": "Płytki Mini",
+ "kategoria": "Moduły",
+ "podgrupa": "Joker SDR",
+ "opis": "Płytka cyfrowa i RF jedna nad drugą na metalowych słupkach M3.",
+ "wymiary": {
+  "pcb_dl": {
+   "wartosc": 95.0,
+   "zrodlo": "zalozenie",
+   "opis": "Długość płytki",
+   "krytyczny": true,
+   "uwaga": "Autorzy nie podają wymiarów płytek Mini i Mikro. Zmierz swoje."
+  },
+  "pcb_szer": {
+   "wartosc": 80.0,
+   "zrodlo": "zalozenie",
+   "opis": "Szerokość płytki",
+   "krytyczny": true
+  },
+  "pcb_gr": {
+   "wartosc": 1.6,
+   "zrodlo": "zalozenie",
+   "opis": "Grubość laminatu"
+  },
+  "otwor_od": {
+   "wartosc": 3.5,
+   "zrodlo": "zalozenie",
+   "opis": "Oś otworu od krawędzi",
+   "krytyczny": true
+  },
+  "otwor_sr": {
+   "wartosc": 3.2,
+   "zrodlo": "zalozenie",
+   "opis": "Średnica otworów"
+  },
+  "dystans": {
+   "wartosc": 12.0,
+   "zrodlo": "zalozenie",
+   "opis": "Długość słupków dystansowych między płytkami",
+   "krytyczny": true
+  },
+  "wys_gora": {
+   "wartosc": 12.0,
+   "zrodlo": "zalozenie",
+   "opis": "Najwyższy element nad górną płytką",
+   "krytyczny": true
+  },
+  "wys_dol": {
+   "wartosc": 3.0,
+   "zrodlo": "zalozenie",
+   "opis": "Luty pod dolną płytką",
+   "krytyczny": true
+  },
+  "na_przewody": {
+   "wartosc": 14.0,
+   "zrodlo": "zalozenie",
+   "opis": "Wolne miejsce na przewody w.cz.",
+   "krytyczny": true
+  }
+ },
+ "bryly": [
+  {
+   "nazwa": "płytka",
+   "rola": "plytka",
+   "od": [
+    0,
+    0,
+    0
+   ],
+   "do": [
+    "pcb_dl",
+    "pcb_szer",
+    "pcb_gr"
+   ],
+   "barwa": "#6B2D8C"
+  },
+  {
+   "nazwa": "luty",
+   "rola": "twarde",
+   "od": [
+    7,
+    4,
+    "-wys_dol"
+   ],
+   "do": [
+    "pcb_dl - 7",
+    "pcb_szer - 4",
+    0
+   ],
+   "barwa": "#B9BDC2"
+  },
+  {
+   "nazwa": "elementy",
+   "rola": "twarde",
+   "od": [
+    7,
+    4,
+    "pcb_gr"
+   ],
+   "do": [
+    "pcb_dl - 7",
+    "pcb_szer - 4",
+    "pcb_gr + dystans - 3"
+   ],
+   "barwa": "#30353C"
+  },
+  {
+   "nazwa": "płytka 2",
+   "rola": "twarde",
+   "od": [
+    0,
+    0,
+    "pcb_gr + dystans"
+   ],
+   "do": [
+    "pcb_dl",
+    "pcb_szer",
+    "pcb_gr + dystans + pcb_gr"
+   ],
+   "barwa": "#6B2D8C"
+  },
+  {
+   "nazwa": "elementy",
+   "rola": "twarde",
+   "od": [
+    7,
+    4,
+    "pcb_gr + dystans + pcb_gr"
+   ],
+   "do": [
+    "pcb_dl - 7",
+    "pcb_szer - 4",
+    "2*pcb_gr + dystans + wys_gora"
+   ],
+   "barwa": "#30353C"
+  },
+  {
+   "nazwa": "słupek dystansowy",
+   "rola": "twarde",
+   "od": [
+    "otwor_od - 3",
+    "otwor_od - 3",
+    "pcb_gr"
+   ],
+   "do": [
+    "otwor_od + 3",
+    "otwor_od + 3",
+    "pcb_gr + dystans"
+   ],
+   "barwa": "#D9B24C",
+   "ksztalt": "walec",
+   "os": 2
+  },
+  {
+   "nazwa": "słupek dystansowy",
+   "rola": "twarde",
+   "od": [
+    "otwor_od - 3",
+    "pcb_szer - otwor_od - 3",
+    "pcb_gr"
+   ],
+   "do": [
+    "otwor_od + 3",
+    "pcb_szer - otwor_od + 3",
+    "pcb_gr + dystans"
+   ],
+   "barwa": "#D9B24C",
+   "ksztalt": "walec",
+   "os": 2
+  },
+  {
+   "nazwa": "słupek dystansowy",
+   "rola": "twarde",
+   "od": [
+    "pcb_dl - otwor_od - 3",
+    "otwor_od - 3",
+    "pcb_gr"
+   ],
+   "do": [
+    "pcb_dl - otwor_od + 3",
+    "otwor_od + 3",
+    "pcb_gr + dystans"
+   ],
+   "barwa": "#D9B24C",
+   "ksztalt": "walec",
+   "os": 2
+  },
+  {
+   "nazwa": "słupek dystansowy",
+   "rola": "twarde",
+   "od": [
+    "pcb_dl - otwor_od - 3",
+    "pcb_szer - otwor_od - 3",
+    "pcb_gr"
+   ],
+   "do": [
+    "pcb_dl - otwor_od + 3",
+    "pcb_szer - otwor_od + 3",
+    "pcb_gr + dystans"
+   ],
+   "barwa": "#D9B24C",
+   "ksztalt": "walec",
+   "os": 2
+  },
+  {
+   "nazwa": "przewody w.cz.",
+   "rola": "przewody",
+   "od": [
+    "pcb_dl",
+    6,
+    0
+   ],
+   "do": [
+    "pcb_dl + na_przewody",
+    "pcb_szer - 6",
+    "2*pcb_gr + dystans + wys_gora"
+   ],
+   "barwa": "#D9B24C"
+  }
+ ],
+ "otwory": [
+  {
+   "x": "otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  }
+ ],
+ "zlacza": [],
+ "strefy": [],
+ "przylacza": [
+  {
+   "id": "srodek",
+   "nazwa": "przewody",
+   "punkt": [
+    "pcb_dl/2",
+    "pcb_szer/2",
+    "2*pcb_gr + dystans + wys_gora"
+   ]
+  }
+ ],
+ "mocowanie": {
+  "rodzaj": "od_spodu",
+  "mozliwe": [
+   "od_spodu",
+   "slupki",
+   "brak"
+  ],
+  "odstep": 4.4,
+  "wkret": "sruba_m3x10",
+  "podpory": []
+ },
+ "nakladki": {},
+ "zdjecia": [],
+ "uwagi": [
+  "Obrys, otwory i wysokości płytek są założeniem, bo autorzy ich nie podają. Wpisz wymiary swoich płytek, a obudowa się dopasuje."
+ ],
+ "montaz_opis": "Przykręć od spodu szuflady czterema śrubami M3×10 w słupki dystansowe z gwintem wewnętrznym",
+ "zestaw": {
+  "inne": [
+   [
+    4,
+    "słupek dystansowy M3 z gwintem wewnętrznym (pierwszy poziom nad dolną płytką)"
+   ]
+  ]
+ }
+}

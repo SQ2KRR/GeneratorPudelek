@@ -3,7 +3,7 @@
 import os
 
 from .. import NAZWA, WERSJA, sciezka
-from ..dokument import srodowisko, szablony, zapis
+from ..dokument import dziennik, srodowisko, szablony, zapis
 from ..rdzen.podpowiedzi import tekst as podp
 from . import widok_3d
 from .kontrolki import Komunikat, Wybor, dymek, guzik, linia, menu, oproznij, pion, poziom, wlacz_dymki, wskaz
@@ -130,15 +130,15 @@ class PanelBoczny(QtWidgets.QWidget):
         return p
 
     def _skroty(self):
-        """Dwa najczęstsze początki pracy stoją na wierzchu; w menu nikt ich nie znajdował."""
+        """Najczęstsze początki pracy stoją na wierzchu; w menu nikt ich nie znajdował."""
         w = QtWidgets.QWidget()
         przyciski = [guzik(nazwa, akcja, podpowiedz=podp(klucz)) for nazwa, akcja, klucz in (
-            (T("Gotowe radiostacje"), self.studio.gotowe_radiostacje, "gotowe_radiostacje"), (T("Z akumulatorem"), self.studio.gotowe_akumulatory, "gotowe_akumulatory"), (T("Gałki i pokrętła"), self.studio.galki, "generator_galek"))]
-        for g, plik in zip(przyciski, ("radiostacja.svg", "akumulator.svg", "galka.svg")):
+            (T("Gotowe radiostacje"), self.studio.gotowe_radiostacje, "gotowe_radiostacje"), (T("Joker SDR"), self.studio.joker, "joker"), (T("Z akumulatorem"), self.studio.gotowe_akumulatory, "gotowe_akumulatory"), (T("Gałki i pokrętła"), self.studio.galki, "generator_galek"))]
+        for g, plik in zip(przyciski, ("radiostacja.svg", "joker.svg", "akumulator.svg", "galka.svg")):
             g.setIcon(QtGui.QIcon(ikona_studia(20, plik)))
             g.setIconSize(QtCore.QSize(20, 20))
             g.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
-        w.setLayout(poziom(*przyciski, odstep=6))
+        w.setLayout(pion(poziom(*przyciski[:2], odstep=6), poziom(*przyciski[2:], odstep=6), odstep=6))      # cztery w jednym rzędzie ucinały nazwy
         return w
 
     def _przelacz_dymki(self, tak):
@@ -221,6 +221,16 @@ class PanelBoczny(QtWidgets.QWidget):
     def zaproponuj_odzyskanie(self, nazwa):
         self.oglos("informacja", T("Projekt „{0}” nie został zapisany.").format(nazwa), (T("Przywróć"), T("Wczytuje projekt taki, jaki był przed zamknięciem programu."), self.studio.odzyskaj),
                    (T("Usuń"), T("Usuwa kopię niezapisanego projektu."), srodowisko.zapomnij_niezapisany))
+
+    def opowiedz_o_przerwaniu(self, slad, jest_projekt):
+        """`slad` to treść dziennika; do okna trafia tylko ostatni krok, a całość kopiuje przycisk."""
+        kroki = [w for w in slad.splitlines() if " s, " in w and ": " in w]
+        krok = kroki[-1].split(": ", 1)[1] if kroki else "-"
+        przywroc = ((T("Przywróć"), T("Wczytuje projekt taki, jaki był przed zamknięciem programu."), self.studio.odzyskaj),
+                    (T("Przywróć bez wzorów"), T("Ten sam projekt z gładkimi ściankami. Liczy się szybciej i zajmuje mniej pamięci."), self.studio.odzyskaj_bez_wzorow)) if jest_projekt else ()
+        self.oglos("ostrzezenie", T("Poprzednim razem FreeCAD zamknął się w trakcie przeliczania. Ostatni krok: {0}.").format(krok), *przywroc,
+                   (T("Kopiuj opis"), T("Kopiuje przebieg przeliczania do schowka. Wklej go w zgłoszeniu, a łatwiej będzie znaleźć przyczynę."), lambda: QtWidgets.QApplication.clipboard().setText(slad)))
+        dziennik.zapomnij()
 
     def oglos(self, poziom_, tresc, *przyciski):
         oproznij(self.ogloszenia)

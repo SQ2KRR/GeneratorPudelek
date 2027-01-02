@@ -7,7 +7,7 @@ from ..rdzen.biblioteka import Biblioteka
 from ..rdzen.ksztalty import DODAJ, NA_ZEWNATRZ, OTWOR, PODCIECIE, pudlo
 from . import gwint, napisy
 from .obudowa import czesc_dodatkowa, slup
-from .prymitywy import W, bryla, grupy, oczysc, otwory, polacz, utrwal_polozenie
+from .prymitywy import W, bryla, grupy, oczysc, odetchnij, otwory, polacz, utrwal_polozenie
 from enclosure_studio.jezyk import T, znak
 
 
@@ -15,6 +15,7 @@ def czesc(plan, nazwa):
     """Korpus albo tylna ścianka: skorupa z wyciętą komorą, prowadnice, a na końcu wszystkie otwory."""
     swoje = [k for k in plan.ksztalty if k.czesc == nazwa]
     s, narzedzia = polacz(grupy([k for k in swoje if k.dzialanie != OTWOR])), otwory(swoje)
+    odetchnij()
     return oczysc(s.cut(narzedzia) if narzedzia else s, nazwa)
 
 

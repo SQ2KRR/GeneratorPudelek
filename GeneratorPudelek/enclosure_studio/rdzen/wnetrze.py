@@ -9,7 +9,7 @@ import math
 from dataclasses import dataclass, field, replace
 from itertools import product
 
-from . import akumulator, dioda, dlawik, gniazdo_anteny, klapka, kratka, krawedzie, oprawa, pancerz, sterowanie, styk, uszczelka_zlacza, uszczelki_otworow, wkrety
+from . import akumulator, dioda, dlawik, ekran_dotykowy, gniazdo_anteny, klapka, kratka, krawedzie, oprawa, pancerz, sterowanie, styk, tabliczka, uszczelka_zlacza, uszczelki_otworow, wkrety
 from .przestrzen import BOCZNE, pudlo_swiata, zderzenie
 from .umieszczenie import ZARYS, umiesc_wszystkie
 from enclosure_studio.jezyk import T
@@ -137,8 +137,8 @@ def obrys_elementu(projekt, u, przy_brzegu=True):
     for z in _anteny_pokrywy(u):
         r = gniazdo_anteny.promien_pola(z) + zapas
         _rozszerz(g, z.punkt[0] - r, z.punkt[1] - r, z.punkt[0] + r, z.punkt[1] + r)
-    for z in (z for z in u.zlacza if z.rodzaj == kratka.RODZAJ and z.sciana == "pokrywa" and z.otwarte):
-        a, b = kratka.polowy(z)
+    for z in (z for z in u.zlacza if z.rodzaj in (kratka.RODZAJ, tabliczka.RODZAJ) and z.sciana == "pokrywa" and z.otwarte):
+        a, b = (kratka if z.rodzaj == kratka.RODZAJ else tabliczka).polowy(z)
         if abs(z.szerokosc[1]) > 0.5:
             a, b = b, a
         _rozszerz(g, z.punkt[0] - a, z.punkt[1] - b, z.punkt[0] + a, z.punkt[1] + b)
@@ -203,7 +203,7 @@ def _ramki_szybek(projekt, u):
     if not oprawa.uzywana(p) or not wkret:
         return
     for z in u.zlacza:
-        if z.rodzaj == "okno" and z.otwarte and z.sciana == "pokrywa":
+        if z.rodzaj == "okno" and z.otwarte and z.sciana == "pokrywa" and not ekran_dotykowy.dotykowy(z):
             a, b = oprawa.polowy_w_swiecie(z, oprawa.policz(p, z, wkret, z.ustawienia.get("margines", p["okno_margines"]), 0.0))
             yield z.punkt[0] - a, z.punkt[1] - b, z.punkt[0] + a, z.punkt[1] + b
 

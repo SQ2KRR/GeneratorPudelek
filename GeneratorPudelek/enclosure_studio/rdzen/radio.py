@@ -12,7 +12,7 @@ z do góry; zero leży w lewym dolnym narożu wnętrza.
 import dataclasses
 from dataclasses import dataclass, field
 
-from . import pietra, radio_dodatki, radio_plecy, radio_tloczenia, radio_uchwyty, szuflada, wyprowadzenia
+from . import dzielenie, pietra, radio_dodatki, radio_plecy, radio_tloczenia, radio_uchwyty, szuflada, wyprowadzenia
 from .konstrukcja import ustal_wnetrze, zbuduj as zbuduj_pudelko
 from .ksztalty import DODAJ, OTWOR, pudlo
 from .mocowania import Mocowanie
@@ -56,6 +56,7 @@ class Wymiary:
     panele: dict = field(default_factory=dict)       # nazwa → Panel
     pietra: list = field(default_factory=list)
     sruby: list = field(default_factory=list)
+    spoiny: tuple = ()          # x cięć profilu, gdy jest szerszy niż stół
     plecy: object = None        # akumulator ze skrzynką za pełną tylną ścianą
 
     wspolna, wpuszczane, przez_dna, boki_przewodow, radio = True, False, False, (), True
@@ -195,6 +196,7 @@ def zbuduj(projekt):
     radio_dodatki.pola_na_czola(plan, wym)
     radio_dodatki.zbuduj(plan, wym)
     radio_uchwyty.zbuduj(plan, wym)
+    dzielenie.zbuduj(plan, wym)
     plan.wlasne = plan.ksztalty[poczatek:]
     _uwagi(plan, wym)
     return plan
@@ -235,6 +237,8 @@ def _wielkosc(projekt, wym):
         _scianki(projekt, wym, glebokosc)
     wym.pietra = [_szuflada(projekt, wym, q, od_przodu[q.nr], od_tylu[q.nr]) for q in wym.pietra]
     wym.gl = max(q.gl for q in wym.pietra)
+    if dzielenie.wlaczone(p) and dzielenie.za_szeroka(wym):
+        wym.spoiny = dzielenie.spoiny_profilu(wym, dzielenie.spoiny_przodu(wym) or ())
 
 
 def wybrana_szerokosc_panelu(projekt, nr):

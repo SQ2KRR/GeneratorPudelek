@@ -8,9 +8,9 @@ import FreeCAD as App
 import Part
 
 from .. import NAZWA, WERSJA
-from ..bryly import radio, rura, szafka, uszczelki, zespol as zs
+from ..bryly import dzielenie, radio, rura, szafka, uszczelki, zespol as zs
 from ..bryly.prymitywy import granice, polozenie
-from ..rdzen import montaz, radiator, styk, walidacja
+from ..rdzen import drukarka, montaz, radiator, styk, walidacja
 from ..rdzen import projekt as pr
 from enclosure_studio.jezyk import T, znak
 
@@ -180,6 +180,7 @@ def eksportuj(projekt, gotowy, katalog, formaty=("step", "stl", "3mf"), koncowy=
     os.makedirs(katalog, exist_ok=True)
     rdzen = bezpieczna_nazwa(projekt["nazwa"]) + ("" if koncowy else "_PROBNY")
     pliki = []
+    gotowy.na_stole.clear()
     for klucz, bryla in gotowy.czesci.items():
         if klucze is not None and klucz not in klucze:
             continue
@@ -195,11 +196,20 @@ def eksportuj(projekt, gotowy, katalog, formaty=("step", "stl", "3mf"), koncowy=
 
 
 def _zapisz_czesc(klucz, bryla, nazwa, formaty, gotowy):
-    faktura = gotowy.faktury.get(klucz)
-    pliki, ulozona = [], do_druku(klucz, bryla, gotowy.plan, faktura is not None)
+    """Część większa niż stół wychodzi w kilku plikach, każdy ułożony osobno."""
+    bryly, faktura = dzielenie.kawalki(gotowy.plan, klucz, bryla), gotowy.faktury.get(klucz)
+    if len(bryly) == 1:
+        return _zapisz_kawalek(klucz, bryla, faktura, nazwa, formaty, gotowy)
+    siatki = dzielenie.kawalki_siatki(gotowy.plan, klucz, faktura) if faktura else [None] * len(bryly)
+    return [plik for i, (s, f) in enumerate(zip(bryly, siatki), 1) for plik in _zapisz_kawalek(klucz, s, f, f"{nazwa}_{i}_z_{len(bryly)}", formaty, gotowy)]
+
+
+def _zapisz_kawalek(klucz, bryla, faktura, nazwa, formaty, gotowy):
+    pliki, ulozona = [], dzielenie.obok_siebie(do_druku(klucz, bryla, gotowy.plan, faktura is not None), drukarka.pole(gotowy.plan.p).dluzszy)
     if klucz.startswith("szybka") and ulozona.BoundBox.ZLength < WZORNIK_GR:
         # Cienkiej folii się nie drukuje, tylko wycina: do pliku trafia sztywny wzornik o tym samym obrysie.
         ulozona, nazwa = max((f for f in ulozona.Faces), key=lambda f: f.Area).extrude(W(0, 0, WZORNIK_GR)), nazwa + "_wzornik"
+    gotowy.na_stole.append((os.path.basename(nazwa), granice(ulozona)))
     nazwa = f"{nazwa}-{WERSJA}"
     if "step" in formaty:
         pliki.append(_zapisz_step(bryla, nazwa + ".step"))
@@ -321,7 +331,7 @@ def raport_tekstowy(projekt, gotowy, koncowy=False):
     dx, dy, dz = plan.gabaryty
     gabaryty = [] if projekt.get("bez_obudowy") else [T("Gabaryty: {0:.1f} × {1:.1f} × {2:.1f} mm, objętość zewnętrzna {3:.0f} cm³").format(dx, dy, dz, plan.objetosc)]
     wiersze = [f"{NAZWA} {WERSJA} — {projekt['nazwa']}", T("Eksport końcowy") if koncowy else T("EKSPORT PRÓBNY — nie jest wersją końcową"), "", *gabaryty]
-    wiersze += _wiersze_czesci(projekt, gotowy) + _wiersze_faktur(gotowy) + _wiersze_wkretow(plan) + _wiersze_uszczelki(plan) + _wiersze_montazu(plan)
+    wiersze += _wiersze_czesci(projekt, gotowy) + _wiersze_stolu(gotowy) + _wiersze_faktur(gotowy) + _wiersze_wkretow(plan) + _wiersze_uszczelki(plan) + _wiersze_montazu(plan)
     znaki = {walidacja.BLAD: T("BŁĄD"), walidacja.OSTRZEZENIE: "UWAGA", walidacja.INFORMACJA: "INFO"}
     wiersze += ["", T("Kontrola:")] + [f"  [{znaki[u.poziom]}] {u.tresc}" for u in r.uwagi]
     if projekt.get("uwagi"):
@@ -336,6 +346,18 @@ def _wiersze_czesci(projekt, gotowy):
     for klucz, s in gotowy.czesci.items():
         b = granice(s)
         wynik.append(T("  {0}: {1:.1f} × {2:.1f} × {3:.1f} mm, {4:.1f} cm³, materiał {5}").format(zs.nazwa_czesci(klucz, projekt), b.XLength, b.YLength, b.ZLength, s.Volume / 1000, zs.material(klucz)))
+    return wynik
+
+
+def _wiersze_stolu(gotowy):
+    """Wymiary zmierzone na gotowych plikach, a nie przewidziane z projektu."""
+    if not gotowy.na_stole:
+        return []
+    pole = drukarka.pole(gotowy.plan.p)
+    wynik = ["", T("Na stole drukarki ({0}):").format(drukarka.nazwa(gotowy.plan.p))]
+    for nazwa, b in gotowy.na_stole:
+        dobrze = pole.miesci(b.XLength, b.YLength, b.ZLength)
+        wynik.append(f"  [{'OK' if dobrze else T('NIE MIEŚCI SIĘ')}] {nazwa}: {b.XLength:.1f} × {b.YLength:.1f} × {b.ZLength:.1f} mm")
     return wynik
 
 

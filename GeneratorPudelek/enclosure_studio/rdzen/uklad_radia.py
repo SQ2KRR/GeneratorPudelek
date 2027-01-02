@@ -25,6 +25,7 @@ PANEL_BEZ_USZCZELKI = 5.4
 WENTYLATOR, GLOSNIK = "wentylator", "glosnik_okragly"
 LUZNO_W_RZEDZIE, NAJLUZNIEJ_PIONOWO, NAJLUZNIEJ_POZIOMO = 12.0, 16.0, 45.0
 PRZY_BRZEGU = 5.0           # luz między elementami a brzegiem panelu, po obu stronach razem
+MIEDZY_WIEZAMI = 18.0       # mieści się tam palec, a w szerokiej obudowie grzbiet skręcający dwie połówki szuflady
 DOCISK = 3.6                 # o tyle słupki docisków wystają poza płytkę
 SZEROKIE = ("antena", "dlawik")
 WIEZA = 1.5      # wyższy niż tyle razy swoja szerokość panel lepiej ułożyć w jednej kolumnie
@@ -404,6 +405,20 @@ def rozloz_szuflady(projekt, plytki):
         zajete[e["pietro"]] += max(_wymiar_plytki(projekt, e)) + ODSTEP
     for nr in zajete:
         uklad_pieter.ustaw_rzad(projekt, nr, "bez_zmian")
+
+
+def na_jednej_szufladzie(projekt, kolejno):
+    """Płytki od lewej do prawej pod podanym kątem. Wieże płytek są wyższe niż szuflada, więc wszystkie stoją na jednej płycie."""
+    projekt["parametry"]["szafka_pietra"] = 1
+    wolne = [e for e in projekt["elementy"] if pietra.pietro(projekt, e) not in (*pietra.PANELE, pietra.PLECY)]
+    x = 0.0
+    for typ, kat in kolejno:
+        e = next(e for e in wolne if e["typ"] == typ)
+        wolne.remove(e)
+        e.update(pietro=1, kat=kat, x=0.0, y=0.0)
+        (x0, x1), (y0, _) = uklad_pieter.granice(projekt, e)
+        e["x"], e["y"] = round(x - x0, 3), round(-y0, 3)
+        x += x1 - x0 + MIEDZY_WIEZAMI
 
 
 def _wymiar_plytki(projekt, e):

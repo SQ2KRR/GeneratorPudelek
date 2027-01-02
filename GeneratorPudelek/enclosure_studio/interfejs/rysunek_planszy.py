@@ -437,7 +437,8 @@ class RysunekPlanszy(RysunekRury, RysunekSzafki, RysunekRadia, RysunekGalek, QtW
             p.setOpacity(0.82)
         if self.warstwy["przewody"] and not self.lico:
             self._rysuj_obwiednie(p, u)
-        kolejnosc = sorted(u.sztywne(), key=lambda b: max(self.rzut.glebokosc(n) for n in b.naroza()))
+        widoczne = [b for b in u.sztywne() if b.rola != "rezerwa"] or [b for b in u.bryly if b.rola == "na_panelu"]      # tabliczka leży cała przed ścianką
+        kolejnosc = sorted(widoczne, key=lambda b: max(self.rzut.glebokosc(n) for n in b.naroza()))
         plytka, zdjecie = u.bryly[0], self._zdjecie(u) if self.tryb == "zdjecie" else None
         for b in kolejnosc:
             self._rysuj_bryle(p, b, b is plytka, zdjecie is not None)

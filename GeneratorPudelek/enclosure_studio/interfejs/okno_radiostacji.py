@@ -48,7 +48,9 @@ class OknoRadiostacji(QtWidgets.QDialog):
     def _dopisek(klucz, q):
         """Wymiary i stół, na którym się zmieści; to pierwsze pytanie przy wyborze wielkości."""
         rozmiar = " × ".join(f"{v:.0f}" for v in q.wielkosc) + " mm"
-        return rozmiar if radio_gotowe.na_zwykly_stol(klucz) else T("{0}, stół 350 mm").format(rozmiar)
+        if radio_gotowe.na_zwykly_stol(klucz):
+            return rozmiar
+        return (T("{0}, w kawałkach") if q.parametry.get("radio_podzial") else T("{0}, stół 350 mm")).format(rozmiar)
 
     def _wybrano(self, grupa, klucz):
         self.wybrana = klucz

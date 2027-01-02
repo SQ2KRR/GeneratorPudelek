@@ -9,7 +9,7 @@ Pałąk szerszy niż stół drukarki to dwa ramiona i rękojeść, skręcone pr�
 import math
 from dataclasses import dataclass, replace
 
-from . import galka, moletka
+from . import drukarka, galka, moletka
 from .ksztalty import DODAJ, OTWOR, pryzmat, pudlo, walec
 from .przestrzen import SWIAT, Uklad
 from .radio_dodatki import GWINTY, WZDLUZ_X, dol, gora_profilu, wysokosc_nozek, wystep_boczny, zasieg_profilu, OTWOR_BOKU
@@ -17,11 +17,12 @@ from .szuflada import NA_CZOLE
 from enclosure_studio.jezyk import T
 
 UCHWYTY = {"brak": T("Bez uchwytu"), "palak": T("Pałąk: podstawka i rękojeść"), "kablak": T("Kabłąk do przykręcenia"), "gorny": T("Rączka na górze")}
+W_LISCIE = {k: v for k, v in UCHWYTY.items() if k != "gorny"}      # rączka na górze została dla starszych projektów, ale nowych już nie proponujemy
 NA_BOKACH = ("palak", "kablak")
 RACZKI = {"brak": T("Bez rączek"), "moletowane": T("Moletowane rączki"), "gladkie": T("Gładkie rączki"), "oslony": T("Osłony po bokach panelu")}
 POZYCJE = {"podstawka": T("Rozłożony jako podstawka"), "rekojesc": T("Podniesiony do noszenia")}
 PRETY = {"brak": T("Bez pręta"), "m6": T("Pręt gwintowany M6"), "m8": T("Pręt gwintowany M8")}
-BUDOWY_PALAKA = {"sam": T("Dobierz do stołu 256 mm"), "calosc": T("W jednym kawałku"), "czesci": T("Z trzech części")}
+BUDOWY_PALAKA = {"sam": T("Dobierz do stołu drukarki"), "calosc": T("W jednym kawałku"), "czesci": T("Z trzech części")}
 RACZKA, KABLAK, PALAK, POKRETLO, PODKLADKI = "raczka", "kablak", "palak", "pokretlo", "uszczelka_raczek"
 REKOJESC, OWIJKA = "rekojesc", "owijka"
 RAMIE_PALAKA, CHWYT_PALAKA = "ramie_palaka", "chwyt_palaka"      # części pałąka skręcanego z trzech kawałków
@@ -36,7 +37,6 @@ LUZ_OBROTU = 8.0             # tyle zostaje między rękojeścią a narożem, kt
 NA_DLON = 34.0               # między górą radiostacji a rękojeścią
 PLASKI = 0.71                # płaski spód wałka przy 45°: niżej tworzywo wisiałoby w powietrzu
 WZMOCNIENIE = 7.0            # skos w kącie między ramieniem a rękojeścią
-NA_STOLE = 250.0             # szerszego pałąka nie da się położyć na typowym stole
 GNIAZDO, POL_CZOPA, LUZ_CZOPA = 7.0, 8.0, 0.2      # głębokość gniazda w ramieniu oraz połowa szerokości i luz końca rękojeści, który w nie wchodzi
 SZARPNIECIE = 3.0            # przy podnoszeniu i potknięciu uchwyt dostaje kilka razy więcej niż sam ciężar
 NAPREZENIE = 8.0             # MPa; powyżej drukowany uchwyt przestaje być solidny
@@ -214,7 +214,11 @@ def w_czesciach(p, q):
     """Czy pałąk składa się z ramion i rękojeści. Trzyma je pręt, więc bez niego zostaje w jednym kawałku."""
     if p["radio_palak_pret"] == "brak" or p["radio_palak_budowa"] == "calosc":
         return False
-    return p["radio_palak_budowa"] == "czesci" or _szer_palaka(q) > NA_STOLE
+    return p["radio_palak_budowa"] == "czesci" or _szer_palaka(q) > _na_stole(p)
+
+
+def _na_stole(p):
+    return drukarka.pole(p).dluzszy - 2.0
 
 
 def _szer_palaka(q):
@@ -298,7 +302,7 @@ def _ocen_palak(plan, wym, q, pret):
         plan.uwagi.append(("informacja", "", T("pałąk unosi przód o {0:.0f}°, a w górze zostawia na dłoń {1:.0f} mm").format(q.uniesienie, q.dl - q.r - (gora_profilu(plan) - q.z))))
     if w_czesciach(p, q):
         plan.uwagi.append(("informacja", "", T("pałąk ma {0:.0f} mm szerokości; to dwa ramiona i rękojeść skręcone prętem").format(_szer_palaka(q))))
-    elif not pret and (p["radio_palak_budowa"] == "czesci" or p["radio_palak_budowa"] == "sam" and _szer_palaka(q) > NA_STOLE):
+    elif not pret and (p["radio_palak_budowa"] == "czesci" or p["radio_palak_budowa"] == "sam" and _szer_palaka(q) > _na_stole(p)):
         plan.uwagi.append(("ostrzezenie", "", T("pałąk ma {0:.0f} mm szerokości; żeby podzielić go na trzy części, wybierz stalowy pręt w rękojeści").format(_szer_palaka(q))))
     sila = p["radio_masa"] * 9.81 * SZARPNIECIE
     naprezenie = sila * rozpietosc / 8 / (math.pi * (2 * q.r) ** 3 / 32)

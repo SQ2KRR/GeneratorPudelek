@@ -54,7 +54,7 @@ def zbierz(studio, format_="A3"):
     widok = Gui.getDocument(doc.Name).ActiveView
     material = {"TPU": "TPU", "przezroczysty": T("przezroczysty"), "sztywny": projekt["parametry"]["material"]}
     czesci = [(k, zs.nazwa_czesci(k, projekt), material[zs.material(k)]) for k in (o.Klucz for o in zapis.czesci(zapis.znajdz_projekt(doc)))]
-    elementy = [(e["id"], _nazwa_elementu(projekt, e), T("kupić")) for e in projekt["elementy"]]
+    elementy = [(e["id"], _nazwa_elementu(projekt, e), T("kupić")) for e in projekt["elementy"] if not _drukowany(projekt["definicje"][e["typ"]])]
     dane = Dane(projekt, plan, odnosniki.pozycje(czesci + elementy))
     tryb, suwak = studio.widok_3d.tryb, dict(studio.widok_3d.suwak)
     studio.widok_3d.suwak[ROZLOZONA] = 1.0
@@ -70,6 +70,11 @@ def zbierz(studio, format_="A3"):
         for o in zaznaczone:
             Gui.Selection.addSelection(o)
     return dane
+
+
+def _drukowany(definicja):
+    """Tabliczka z logo jest już na liście jako część do druku, więc nie ma jej co kupować."""
+    return all(b.get("drukowana") or b["rola"] == "rezerwa" for b in definicja["bryly"])
 
 
 def _nazwa_elementu(projekt, e):

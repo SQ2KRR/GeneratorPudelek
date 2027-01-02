@@ -303,7 +303,14 @@ def krawedzie_brzegu(trojkaty):
     k = np.vstack([trojkaty[:, [0, 1]], trojkaty[:, [1, 2]], trojkaty[:, [2, 0]]]).astype(np.int64)
     n = int(k.max()) + 1 if len(k) else 1
     klucz, odwrotny = k[:, 0] * n + k[:, 1], k[:, 1] * n + k[:, 0]
-    return k[~np.isin(klucz, odwrotny)]
+    return k[~_zawarte(klucz, np.sort(odwrotny))]
+
+
+def _zawarte(szukane, posortowane):
+    """To, co `np.isin`, tylko kilka razy szybciej przy milionie kluczy."""
+    if not len(posortowane):
+        return np.zeros(len(szukane), dtype=bool)
+    return posortowane[np.minimum(np.searchsorted(posortowane, szukane), len(posortowane) - 1)] == szukane
 
 
 def petle_z_krawedzi(krawedzie):
@@ -327,4 +334,5 @@ def zamknieta(trojkaty):
     k = np.vstack([trojkaty[:, [0, 1]], trojkaty[:, [1, 2]], trojkaty[:, [2, 0]]]).astype(np.int64)
     n = int(k.max()) + 1
     klucz, odwrotny = k[:, 0] * n + k[:, 1], k[:, 1] * n + k[:, 0]
-    return len(np.unique(klucz)) == len(klucz) and np.array_equal(np.sort(klucz), np.sort(odwrotny))
+    klucz = np.sort(klucz)      # `np.unique` w nowym numpy liczyło to samo kilka sekund
+    return bool((klucz[1:] != klucz[:-1]).all()) and np.array_equal(klucz, np.sort(odwrotny))

@@ -8,7 +8,7 @@ podpór, a w środku zostaje wolna droga dla szuflad.
 import math
 from dataclasses import dataclass
 
-from . import kratka, radiator, radio_plecy, radio_tloczenia, sterowanie, wkrety
+from . import dzielenie, kratka, radiator, radio_plecy, radio_tloczenia, sterowanie, wkrety
 from .ksztalty import DODAJ, OTWOR, TLOCZENIE, pryzmat, pudlo, walec
 from .pancerz import ZATOPIENIE
 from .przestrzen import SWIAT, Uklad
@@ -63,6 +63,8 @@ def pominac(plan, panel, k):
         return True
     nr = "gora" if zakres[2][0] > wym.h - 1.0 else "lewo" if zakres[0][1] < 1.0 else "prawo"
     od, do = zakres[0 if nr == "gora" else 2]
+    if dzielenie.bez_zebra(wym, (od + do) / 2, nr == "gora"):
+        return True
     return any(od < b and do > a for a, b in _zajete_na_boku(wym, nr))
 
 

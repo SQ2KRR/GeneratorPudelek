@@ -1,0 +1,236 @@
+{
+ "schemat": 2,
+ "id": "joker_lcd_43",
+ "nazwa": "Joker SDR: ekran 4,3″ 800×480 z dotykiem",
+ "skrot": "Ekran 4,3″",
+ "kategoria": "Wyświetlacze",
+ "podgrupa": "Joker SDR",
+ "opis": "Moduł LCD 4,3 cala SSD1963 ze złączem 2×20, obraz 95 × 53,9 mm.",
+ "wymiary": {
+  "pcb_dl": {
+   "wartosc": 120.0,
+   "zrodlo": "karta",
+   "opis": "Długość modułu",
+   "krytyczny": true,
+   "uwaga": "Moduły różnych producentów mają różne obrysy. Zmierz swój."
+  },
+  "pcb_szer": {
+   "wartosc": 74.0,
+   "zrodlo": "karta",
+   "opis": "Szerokość modułu",
+   "krytyczny": true
+  },
+  "pcb_gr": {
+   "wartosc": 1.6,
+   "zrodlo": "zalozenie",
+   "opis": "Grubość laminatu"
+  },
+  "otwor_od": {
+   "wartosc": 3.0,
+   "zrodlo": "zalozenie",
+   "opis": "Oś otworu od krawędzi modułu",
+   "krytyczny": true,
+   "uwaga": "Zmierz rozstaw otworów suwmiarką."
+  },
+  "otwor_sr": {
+   "wartosc": 3.2,
+   "zrodlo": "zalozenie",
+   "opis": "Średnica otworów"
+  },
+  "ekran_dx": {
+   "wartosc": 0.0,
+   "zrodlo": "zalozenie",
+   "opis": "Środek obrazu względem środka modułu, w poziomie",
+   "krytyczny": true
+  },
+  "ekran_dy": {
+   "wartosc": 0.0,
+   "zrodlo": "zalozenie",
+   "opis": "Środek obrazu względem środka modułu, w pionie",
+   "krytyczny": true
+  },
+  "ekran_szer": {
+   "wartosc": 97.0,
+   "zrodlo": "wyliczenie",
+   "opis": "Szerokość okna"
+  },
+  "ekran_wys": {
+   "wartosc": 56.0,
+   "zrodlo": "wyliczenie",
+   "opis": "Wysokość okna"
+  },
+  "ekran_gr": {
+   "wartosc": 6.0,
+   "zrodlo": "zalozenie",
+   "opis": "Szkło ekranu nad laminatem",
+   "krytyczny": true,
+   "uwaga": "Od laminatu do lica szkła dotykowego. Od tej liczby zależy, czy ekran dojdzie do panelu."
+  },
+  "szklo_szer": {
+   "wartosc": 105.5,
+   "zrodlo": "zalozenie",
+   "opis": "Szerokość szkła",
+   "krytyczny": true
+  },
+  "szklo_wys": {
+   "wartosc": 67.0,
+   "zrodlo": "zalozenie",
+   "opis": "Wysokość szkła",
+   "krytyczny": true
+  },
+  "wys_dol": {
+   "wartosc": 10.0,
+   "zrodlo": "zalozenie",
+   "opis": "Elementy i taśma 2×20 za modułem",
+   "krytyczny": true,
+   "uwaga": "Taśma z wtykiem za ekranem zajmuje zwykle najwięcej. Zmierz ją wpiętą."
+  }
+ },
+ "bryly": [
+  {
+   "nazwa": "płytka",
+   "rola": "plytka",
+   "od": [
+    0,
+    0,
+    0
+   ],
+   "do": [
+    "pcb_dl",
+    "pcb_szer",
+    "pcb_gr"
+   ],
+   "barwa": "#1F4B7A"
+  },
+  {
+   "nazwa": "szkło ekranu",
+   "rola": "twarde",
+   "od": [
+    "pcb_dl/2 + ekran_dx - szklo_szer/2",
+    "pcb_szer/2 + ekran_dy - szklo_wys/2",
+    "pcb_gr"
+   ],
+   "do": [
+    "pcb_dl/2 + ekran_dx + szklo_szer/2",
+    "pcb_szer/2 + ekran_dy + szklo_wys/2",
+    "pcb_gr + ekran_gr"
+   ],
+   "barwa": "#15181C"
+  },
+  {
+   "nazwa": "elementy i taśma 2×20",
+   "rola": "twarde",
+   "od": [
+    8,
+    7,
+    "-wys_dol"
+   ],
+   "do": [
+    "pcb_dl - 8",
+    "pcb_szer - 7",
+    0
+   ],
+   "barwa": "#30353C"
+  }
+ ],
+ "otwory": [
+  {
+   "x": "otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  }
+ ],
+ "zlacza": [
+  {
+   "id": "okno",
+   "nazwa": "okno wyświetlacza",
+   "rodzaj": "okno",
+   "margines": 0.0,
+   "punkt": [
+    "pcb_dl/2 + ekran_dx",
+    "pcb_szer/2 + ekran_dy",
+    "pcb_gr + ekran_gr"
+   ],
+   "os": [
+    0,
+    0,
+    1
+   ],
+   "sciana_od_czola": 0.5,
+   "gniazdo": {
+    "ksztalt": "prostokat",
+    "szer": "ekran_szer",
+    "wys": "ekran_wys",
+    "r": 1.0
+   },
+   "szklo": {
+    "szer": "szklo_szer",
+    "wys": "szklo_wys",
+    "dotyk": 1
+   }
+  }
+ ],
+ "strefy": [],
+ "przylacza": [
+  {
+   "id": "srodek",
+   "nazwa": "taśma 2×20",
+   "punkt": [
+    "pcb_dl/2",
+    "pcb_szer/2",
+    "-wys_dol"
+   ]
+  }
+ ],
+ "mocowanie": {
+  "rodzaj": "wsporniki",
+  "mozliwe": [
+   "wsporniki",
+   "slupki",
+   "brak"
+  ],
+  "odstep": 0.5,
+  "montaz": "pokrywa",
+  "wkret": "wkret_2x10",
+  "podpory": []
+ },
+ "nakladki": {},
+ "zdjecia": [],
+ "uwagi": [
+  "Obrys płytki i wielkość obrazu są z opisu modułu SSD1963 800×480 (lcdwiki.com). Autorzy Jokera podają tylko wspólne złącze 2×20.",
+  "Rozstaw otworów, szkło, grubość i położenie obrazu są założeniem. Zmierz swój moduł, zanim wydrukujesz panel."
+ ],
+ "wariant": "120 × 74 mm",
+ "warianty_nazwa": "Obrys płytki",
+ "warianty": [
+  {
+   "nazwa": "120 × 74 mm",
+   "wymiary": {
+    "pcb_dl": 120.0,
+    "pcb_szer": 74.0
+   }
+  },
+  {
+   "nazwa": "105,41 × 86,41 mm",
+   "wymiary": {
+    "pcb_dl": 105.41,
+    "pcb_szer": 86.41
+   }
+  }
+ ]
+}

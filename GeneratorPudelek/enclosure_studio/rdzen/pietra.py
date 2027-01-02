@@ -49,7 +49,7 @@ BOK_RADIA = {"rodzaj_pokrywy": "plyta", "uszczelnienie": False, "zakladka": 0.0,
 
 ROZSTAW_SZCZELNY = 60.0
 NAROZE_WEW = 3.0             # skrzydła szuflad leżą w narożach profilu, więc większe zaokrąglenie wnętrza zabrałoby im oparcie
-WLASNE_TRYBY = ("okno", "dostep", "sterowanie", "dlawik", "antena", "glosnik", "dioda", "regulacja")      # te rodzaje złączy nie znają trybu „w środku”
+WLASNE_TRYBY = ("okno", "dostep", "sterowanie", "dlawik", "antena", "glosnik", "tabliczka", "dioda", "regulacja")      # te rodzaje złączy nie znają trybu „w środku”
 
 
 def radiowa(projekt):

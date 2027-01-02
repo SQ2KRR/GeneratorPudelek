@@ -1,0 +1,147 @@
+{
+ "schemat": 2,
+ "id": "tabliczka_logo",
+ "nazwa": "Tabliczka na logo albo znak",
+ "skrot": "Tabliczka",
+ "kategoria": "Elementy sterujące",
+ "podgrupa": "Oznaczenia",
+ "opis": "Osobna płytka wklejana we wgłębienie ścianki. Wpisz tekst albo zostaw ją gładką na własne logo. Nie przebija obudowy, więc nie psuje szczelności.",
+ "wymiary": {
+  "szer": {
+   "wartosc": 70.0,
+   "zrodlo": "zalozenie",
+   "opis": "Szerokość tabliczki"
+  },
+  "wys": {
+   "wartosc": 18.0,
+   "zrodlo": "zalozenie",
+   "opis": "Wysokość tabliczki"
+  },
+  "naroze": {
+   "wartosc": 3.0,
+   "zrodlo": "zalozenie",
+   "opis": "Promień naroży"
+  },
+  "wystaje": {
+   "wartosc": 1.0,
+   "zrodlo": "zalozenie",
+   "opis": "Ile wystaje ponad ściankę"
+  }
+ },
+ "bryly": [
+  {
+   "nazwa": "miejsce za ścianką",
+   "rola": "rezerwa",
+   "od": [
+    "-szer/2",
+    "-wys/2",
+    "-0.1"
+   ],
+   "do": [
+    "szer/2",
+    "wys/2",
+    0
+   ],
+   "barwa": "#C9CDD2"
+  },
+  {
+   "nazwa": "tabliczka",
+   "rola": "na_panelu",
+   "od": [
+    "-szer/2",
+    "-wys/2",
+    0
+   ],
+   "do": [
+    "szer/2",
+    "wys/2",
+    "wystaje"
+   ],
+   "barwa": "#E0892B",
+   "drukowana": true
+  }
+ ],
+ "otwory": [],
+ "zlacza": [
+  {
+   "rodzaj": "tabliczka",
+   "panelowe": true,
+   "punkt": [
+    0,
+    0,
+    0
+   ],
+   "os": [
+    0,
+    0,
+    1
+   ],
+   "sciana_od_czola": 0,
+   "id": "panel",
+   "nazwa": "tabliczka",
+   "gniazdo": {
+    "ksztalt": "prostokat",
+    "szer": "szer",
+    "wys": "wys",
+    "r": "naroze"
+   },
+   "panel": {
+    "wystaje": "wystaje"
+   }
+  }
+ ],
+ "strefy": [],
+ "przylacza": [],
+ "plaszczyzna_montazu": 0,
+ "montaz_opis": "Wklej na cienką taśmę dwustronną albo klej",
+ "mocowanie": {
+  "rodzaj": "brak",
+  "mozliwe": [
+   "brak"
+  ],
+  "odstep": 0.0,
+  "montaz": "pokrywa"
+ },
+ "nakladki": {},
+ "zdjecia": [],
+ "uwagi": [],
+ "panel_radia": "przod",
+ "wariant": "70 × 18 mm",
+ "warianty": [
+  {
+   "nazwa": "34 × 14 mm",
+   "wymiary": {
+    "szer": 34.0,
+    "wys": 14.0
+   }
+  },
+  {
+   "nazwa": "50 × 16 mm",
+   "wymiary": {
+    "szer": 50.0,
+    "wys": 16.0
+   }
+  },
+  {
+   "nazwa": "70 × 18 mm",
+   "wymiary": {
+    "szer": 70.0,
+    "wys": 18.0
+   }
+  },
+  {
+   "nazwa": "90 × 24 mm",
+   "wymiary": {
+    "szer": 90.0,
+    "wys": 24.0
+   }
+  },
+  {
+   "nazwa": "120 × 40 mm",
+   "wymiary": {
+    "szer": 120.0,
+    "wys": 40.0
+   }
+  }
+ ]
+}

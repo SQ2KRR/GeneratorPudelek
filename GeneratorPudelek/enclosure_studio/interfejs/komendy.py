@@ -76,6 +76,7 @@ POLECENIA = {
     "ES_Nowa": Polecenie(T("Nowa obudowa"), T("Zaczyna pusty projekt; obudowa w otwartym dokumencie zostaje bez zmian"), "obudowa", _w_studiu("nowy_projekt")),
     "ES_Kreator": Polecenie(T("Obudowa krok po kroku"), T("Kilka pytań o płytki, złącza i miejsce pracy, a potem automatyczny układ"), "obudowa", _w_studiu("krok_po_kroku")),
     "ES_Radiostacje": Polecenie(T("Gotowe radiostacje…"), T("Lista z obrazkami: od przenośnej po największą, z głośnikiem, wentylatorami i wyposażeniem"), "radiostacja", _w_studiu("gotowe_radiostacje")),
+    "ES_Joker": Polecenie(T("Obudowa do Joker SDR…"), T("Wzmocniona obudowa polskiego transceivera z ekranem od 1,9 do 7 cali: głośnik z przodu albo na górze, żebra albo molet, z akumulatorem albo bez"), "joker", _w_studiu("joker")),
     "ES_Akumulatory": Polecenie(T("Gotowe obudowy z akumulatorem…"), T("Sterownik, zasilacz i obudowa terenowa z akumulatorem DeWalt albo Parkside na plecach"), "akumulator", _w_studiu("gotowe_akumulatory")),
     "ES_Galki": Polecenie(T("Generator gałek…"), T("Gałki i pokrętła na dowolną oś, także z oponą TPU i wybranym bieżnikiem"), "galka", _w_studiu("galki")),
     "ES_Podzespol": Polecenie(T("Nowy podzespół ze zdjęcia"), T("Zdjęcie płytki i kilka wymiarów zamiast pisania pliku"), "wczytaj", _w_studiu("nowy_podzespol")),
@@ -90,7 +91,7 @@ POLECENIA = {
     "ES_ZapiszJSON": Polecenie(T("Zapisz projekt JSON"), T("Zapisuje przenośny projekt obudowy"), "zapisz", _w_studiu("zapisz_json")),
     "ES_Instrukcja": Polecenie(T("Instrukcja (PDF)"), T("Otwiera instrukcję: pierwsza obudowa krok po kroku i opis każdej zakładki"), "instrukcja", lambda: _studio().otworz_instrukcje()),
 }
-_MENU = ["ES_Studio", "ES_Nowa", "ES_Kreator", "ES_Radiostacje", "ES_Akumulatory", "ES_Galki", "Separator", "ES_Podzespol", "ES_Komora", "ES_Uszczelka", "ES_Pierscien", "ES_Probniki", "ES_Faktura", "ES_Surface", "Separator", "ES_OtworzJSON", "ES_ZapiszJSON", "ES_Rysunek", "ES_Eksport", "Separator", "ES_Instrukcja"]
+_MENU = ["ES_Studio", "ES_Nowa", "ES_Kreator", "ES_Radiostacje", "ES_Joker", "ES_Akumulatory", "ES_Galki", "Separator", "ES_Podzespol", "ES_Komora", "ES_Uszczelka", "ES_Pierscien", "ES_Probniki", "ES_Faktura", "ES_Surface", "Separator", "ES_OtworzJSON", "ES_ZapiszJSON", "ES_Rysunek", "ES_Eksport", "Separator", "ES_Instrukcja"]
 PRZED_SZABLONAMI = _MENU.index("Separator") + 1
 
 

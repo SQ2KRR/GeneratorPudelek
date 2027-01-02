@@ -9,7 +9,7 @@ from ..rdzen.krawedzie import promien_zewnetrzny
 from ..rdzen.przestrzen import SWIAT
 from ..rdzen.wnetrze import LISTWA_GR, LUZ_LISTWY
 from . import gwint, napisy
-from .prymitywy import BLAD_JADRA, W, bryla, grupy, oczysc, otwory, polacz, slup_prostokata
+from .prymitywy import BLAD_JADRA, W, bryla, grupy, oczysc, odetchnij, otwory, polacz, slup_prostokata
 from enclosure_studio.jezyk import T
 
 WYS_KOLNIERZA = 4.0
@@ -178,13 +178,16 @@ def pokrywa(plan, uwagi):
     listwa = _listwa_pokrywy(plan)
     if listwa:
         dodatki.append(listwa)
+    odetchnij()
     if dodatki:
         s = s.multiFuse(dodatki)
+    odetchnij()
     for k in (k for k in swoje if k.rodzaj == "gwint"):
         s = gwint.natnij(s, k)
     wyciecia = otwory([k for k in swoje if k.rodzaj != "gwint"]) + napisy.do_wyciecia(plan, uwagi)
     if styk.z_wpustem(p) and styk.wys_grzbietu(p):
         wyciecia.append(_pierscien(plan, styk.WPUST_GR + styk.LUZ_WPUSTU, -styk.LUZ_WPUSTU, h - 1, h + styk.WPUST_WYS + 0.3))
+    odetchnij()
     return oczysc(s.cut(wyciecia) if wyciecia else s, "pokrywa")
 
 

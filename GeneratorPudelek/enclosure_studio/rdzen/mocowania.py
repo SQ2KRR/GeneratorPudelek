@@ -22,13 +22,15 @@ ZASIEG_WSPORNIKA = 10.0  # dalej od ścianki skos byłby wyższy niż słupek do
 ROZSZERZENIE_SLUPA = 1.0  # słup wysoki na kilka centymetrów potrzebuje szerszej podstawy
 MIN_SZCZELINA = 1.5      # węższej szczeliny przy ściance drukarka nie odwzoruje, więc ją zalewamy
 LUZ_NAD_LBEM = 0.3
+TULEJA = T("tuleja śruby")      # jest krótka i tylko ściskana, więc nie potrzebuje stopki
+PROMIEN_TULEI, LUZ_LBA_W_DNIE = 4.0, 0.4      # tuleja pod metalowym słupkiem; łeb nie może wystawać z dna szuflady
 LIMIT_ODKSZTALCENIA = {"PLA": 1.5, "PETG": 2.5, "ASA": 2.0, "ABS": 2.0}
 PODPORY_WYSOKIE = ("wspornik", "ramka", T("słupek ramki"))     # to, co wisi pod wyświetlaczem nad innymi elementami
 PRZY_POKRYWIE = ("wsporniki", "ramka", "przez_pokrywe")       # sposoby dla płytek zwróconych do pokrywy
 NAZWY = {
     "slupki": T("Słupki pod otwory"), "wsporniki": T("Wsporniki w korpusie"), "ramka": T("Wyjmowana ramka"),
     "przez_pokrywe": T("Przez pokrywę, z listwą od tyłu"), "szyny": T("Szyny z ogranicznikiem"), "zatrzaski": T("Zatrzaski boczne"),
-    "dociski": T("Dociski krawędziowe"), "polka": T("Półka na słupkach"), "pionowe": T("Prowadnice pionowe"),
+    "od_spodu": T("Śruby od spodu w metalowe słupki"), "dociski": T("Dociski krawędziowe"), "polka": T("Półka na słupkach"), "pionowe": T("Prowadnice pionowe"),
     "brak": T("Bez mocowania"),
 }
 
@@ -180,6 +182,30 @@ def _dodaj_slupek(k, wynik, x, y, srednica=None):
         wynik.uwagi.append(("blad", polaczenie.komunikat + _rada(k, polaczenie)))
     sprawdz_otwor_plytki(wynik, wkret, srednica)
     _omin_elementy(k, wynik, x, y, promien, otwor)
+
+
+def _od_spodu(k):
+    """Śruba idzie od spodu przez dno i tuleję w metalowy słupek dystansowy, który trzyma całą wieżę płytek.
+
+    Tworzywo jest tu tylko ściskane, więc gwint się nie wyrabia, a łeb chowa się w dnie i nie ociera o szyny.
+    """
+    k.rama.wymagaj_plaskiej()
+    r, wkret, wynik = k.rama, k.wkret("sruba_m3x10"), Mocowanie()
+    dno = r.odleglosc + k.podloze
+    pod_lbem = dno - wkret["wysokosc_lba"] - LUZ_LBA_W_DNIE
+    w_slupku = wkret["dlugosc"] - pod_lbem - r.grubosc
+    if pod_lbem < wkrety.MIN_POD_LBEM:
+        wynik.uwagi.append(("blad", T("pod łbem śruby zostaje za mało tworzywa; zwiększ odstęp płytki")))
+    if w_slupku < wkret["srednica"]:
+        wynik.uwagi.append(("blad", T("śruba wchodzi w metalowy słupek tylko na {0:.1f} mm; zmniejsz odstęp płytki o {1:.1f} mm").format(w_slupku, wkret["srednica"] - w_slupku)))
+    polaczenie = wkrety.Polaczenie(wkret, 0.0, w_slupku, 0.0)
+    for x, y, srednica in k.postac.otwory():
+        wynik.ksztalty += [
+            r.slup(x, y, PROMIEN_TULEI, TULEJA), r.otwor(x, y, wkret["przelot"] / 2, dno + 1.0, T("otwór śruby")),
+            walec(r.czesc, OTWOR, x, y, wkret["srednica_lba"] / 2 + wkrety.LUZ_LBA, r.z(pod_lbem), r.z(dno + 1.0), r.uklad, T("zagłębienie łba"), r.e["id"])]
+        wynik.wkrety.append(Wkret(x, y, r.z(pod_lbem), -r.zwrot, polaczenie, r.uklad, r.e["id"], pod_lbem + r.grubosc))
+        _omin_elementy(k, wynik, x, y, PROMIEN_TULEI, wkret["przelot"] / 2)
+    return wynik
 
 
 def _rada(k, polaczenie):
@@ -666,5 +692,5 @@ def _blok_pionowy(k, na_dlugim, koniec, a0, a1, b0, b1, z0, z1):
     return pudlo("korpus", DODAJ, x0, y0, x1, y1, z0, z1, k.rama.uklad, T("prowadnica pionowa"), k.rama.e["id"])
 
 
-BUDOWNICZY = {"slupki": _slupki, "wsporniki": _wsporniki, "ramka": _ramka, "przez_pokrywe": _przez_pokrywe, "szyny": _szyny, "zatrzaski": _zatrzaski, "dociski": _dociski,
+BUDOWNICZY = {"slupki": _slupki, "od_spodu": _od_spodu, "wsporniki": _wsporniki, "ramka": _ramka, "przez_pokrywe": _przez_pokrywe, "szyny": _szyny, "zatrzaski": _zatrzaski, "dociski": _dociski,
               "polka": _polka, "pionowe": _pionowe}

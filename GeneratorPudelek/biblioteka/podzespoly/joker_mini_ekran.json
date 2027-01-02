@@ -1,0 +1,240 @@
+{
+ "schemat": 2,
+ "id": "joker_mini_ekran",
+ "nazwa": "Joker Mini i Mikro: płytka z ekranem",
+ "skrot": "Ekran Mini",
+ "kategoria": "Wyświetlacze",
+ "podgrupa": "Joker SDR",
+ "opis": "Mała płytka z wpiętym modułem T-Display za przednim panelem Jokera Mini albo Mikro.",
+ "wymiary": {
+  "pcb_dl": {
+   "wartosc": 72.0,
+   "zrodlo": "zalozenie",
+   "opis": "Długość płytki",
+   "krytyczny": true
+  },
+  "pcb_szer": {
+   "wartosc": 36.0,
+   "zrodlo": "zalozenie",
+   "opis": "Szerokość płytki",
+   "krytyczny": true
+  },
+  "pcb_gr": {
+   "wartosc": 1.6,
+   "zrodlo": "zalozenie",
+   "opis": "Grubość laminatu"
+  },
+  "otwor_od": {
+   "wartosc": 3.0,
+   "zrodlo": "zalozenie",
+   "opis": "Oś otworu od krawędzi",
+   "krytyczny": true
+  },
+  "otwor_sr": {
+   "wartosc": 3.0,
+   "zrodlo": "zalozenie",
+   "opis": "Średnica otworów"
+  },
+  "okno_sx": {
+   "wartosc": 36.0,
+   "zrodlo": "zalozenie",
+   "opis": "Środek okna od lewej krawędzi płytki",
+   "krytyczny": true
+  },
+  "okno_sy": {
+   "wartosc": 18.0,
+   "zrodlo": "zalozenie",
+   "opis": "Środek okna od dolnej krawędzi płytki",
+   "krytyczny": true
+  },
+  "ekran_szer": {
+   "wartosc": 44.0,
+   "zrodlo": "zalozenie",
+   "opis": "Szerokość okna"
+  },
+  "ekran_wys": {
+   "wartosc": 25.0,
+   "zrodlo": "zalozenie",
+   "opis": "Wysokość okna"
+  },
+  "ekran_gr": {
+   "wartosc": 14.0,
+   "zrodlo": "zalozenie",
+   "opis": "Lico wyświetlacza nad laminatem",
+   "krytyczny": true,
+   "uwaga": "Zmierz od płytki do szybki modułu wpiętego w gniazda."
+  },
+  "modul_szer": {
+   "wartosc": 62.0,
+   "zrodlo": "karta",
+   "opis": "Długość modułu z ekranem"
+  },
+  "modul_wys": {
+   "wartosc": 26.0,
+   "zrodlo": "karta",
+   "opis": "Szerokość modułu z ekranem"
+  },
+  "wys_dol": {
+   "wartosc": 8.0,
+   "zrodlo": "zalozenie",
+   "opis": "Złącza i luty za płytką",
+   "krytyczny": true
+  }
+ },
+ "bryly": [
+  {
+   "nazwa": "płytka",
+   "rola": "plytka",
+   "od": [
+    0,
+    0,
+    0
+   ],
+   "do": [
+    "pcb_dl",
+    "pcb_szer",
+    "pcb_gr"
+   ],
+   "barwa": "#6B2D8C"
+  },
+  {
+   "nazwa": "moduł z ekranem",
+   "rola": "twarde",
+   "od": [
+    "okno_sx - modul_szer/2",
+    "okno_sy - modul_wys/2",
+    "pcb_gr"
+   ],
+   "do": [
+    "okno_sx + modul_szer/2",
+    "okno_sy + modul_wys/2",
+    "pcb_gr + ekran_gr"
+   ],
+   "barwa": "#15181C"
+  },
+  {
+   "nazwa": "złącza i luty",
+   "rola": "twarde",
+   "od": [
+    9,
+    3,
+    "-wys_dol"
+   ],
+   "do": [
+    "pcb_dl - 9",
+    "pcb_szer - 3",
+    0
+   ],
+   "barwa": "#30353C"
+  }
+ ],
+ "otwory": [
+  {
+   "x": "otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "otwor_od",
+   "srednica": "otwor_sr"
+  },
+  {
+   "x": "pcb_dl - otwor_od",
+   "y": "pcb_szer - otwor_od",
+   "srednica": "otwor_sr"
+  }
+ ],
+ "zlacza": [
+  {
+   "id": "okno",
+   "nazwa": "okno wyświetlacza",
+   "rodzaj": "okno",
+   "margines": 0.0,
+   "punkt": [
+    "okno_sx",
+    "okno_sy",
+    "pcb_gr + ekran_gr"
+   ],
+   "os": [
+    0,
+    0,
+    1
+   ],
+   "sciana_od_czola": 0.5,
+   "gniazdo": {
+    "ksztalt": "prostokat",
+    "szer": "ekran_szer",
+    "wys": "ekran_wys",
+    "r": 1.0
+   }
+  }
+ ],
+ "strefy": [],
+ "przylacza": [
+  {
+   "id": "srodek",
+   "nazwa": "przewody",
+   "punkt": [
+    "pcb_dl/2",
+    "pcb_szer/2",
+    "-wys_dol"
+   ]
+  }
+ ],
+ "mocowanie": {
+  "rodzaj": "wsporniki",
+  "mozliwe": [
+   "wsporniki",
+   "slupki",
+   "brak"
+  ],
+  "odstep": 0.5,
+  "montaz": "pokrywa",
+  "wkret": "wkret_2x10",
+  "podpory": []
+ },
+ "nakladki": {},
+ "zdjecia": [],
+ "uwagi": [
+  "Autorzy nie podają wymiarów tej płytki. Wszystkie są założeniem; wpisz swoje.",
+  "Płytka z modułem WROOM nie ma jednego producenta. Obrys 65 × 32 mm to największa znaleziona odmiana; zmierz swoją.",
+  "Ekran 1,14″ ma starsza płytka T-Display z ESP32 bez S3. Program Jokera jej nie obsługuje, więc wybierz ją tylko do własnego oprogramowania."
+ ],
+ "wariant": "LILYGO 1,9″",
+ "warianty_nazwa": "Płytka z ekranem",
+ "warianty": [
+  {
+   "nazwa": "LILYGO 1,9″",
+   "wymiary": {
+    "ekran_szer": 44.0,
+    "ekran_wys": 25.0,
+    "modul_szer": 62.0,
+    "modul_wys": 26.0
+   }
+  },
+  {
+   "nazwa": "WROOM 1,9″",
+   "wymiary": {
+    "ekran_szer": 44.0,
+    "ekran_wys": 25.0,
+    "modul_szer": 65.0,
+    "modul_wys": 32.0
+   }
+  },
+  {
+   "nazwa": "T-Display 1,14″",
+   "wymiary": {
+    "ekran_szer": 27.0,
+    "ekran_wys": 17.0,
+    "modul_szer": 51.5,
+    "modul_wys": 25.0
+   }
+  }
+ ]
+}

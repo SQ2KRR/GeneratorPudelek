@@ -149,7 +149,7 @@ class OknoPierwszej(QtWidgets.QDialog):
             self.srodek.addWidget(guzik(T("Wybierz gotową radiostację z listy…"), self._gotowa_radiostacja, "glowny", podp("gotowe_radiostacje")))
             self.srodek.addWidget(etykieta(T("Albo odpowiedz na pytania i złóż własną:"), "drugi"))
             self._pytanie(T("Co ma być pod spodem?"), radio_dodatki.PODPORY, "podpora", "radio_podpora")
-            self._pytanie(T("Za co będziesz ją nosić?"), radio_uchwyty.UCHWYTY, "uchwyt", "radio_uchwyt", 1)
+            self._pytanie(T("Za co będziesz ją nosić?"), radio_uchwyty.W_LISCIE, "uchwyt", "radio_uchwyt", 1)
             self._pytanie(T("Rączki z przodu, jak w szafie rack?"), radio_uchwyty.RACZKI, "raczki", "radio_raczki", 3)
             self._pytanie(T("Otwory z gwintem na bokach?"), radio_dodatki.BOKI, "boki", "radio_boki", 5)
         self._pytanie(T("Gdzie będzie pracować?"), {k: v[0] for k, v in kreator.WARUNKI.items()}, "warunki", "kreator_warunki", 3, odswiez=True)

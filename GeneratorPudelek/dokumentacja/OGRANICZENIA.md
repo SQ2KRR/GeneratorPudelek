@@ -1,4 +1,10 @@
-# Zakres i ograniczenia wersji 10.0
+# Zakres i ograniczenia wersji 11.0
+
+**11.4:** zamykanie się FreeCAD przy Jokerze naprawiono na podstawie śladu z komputera użytkownika (Flatpak 26.3); w samym Flatpaku poprawki jeszcze nie uruchomiono.
+
+**11.3:** pola druku pochodzą z danych producentów i recenzji. Profilu nie da się podzielić na długość, więc drukarka niższa niż ok. 250 mm nie wydrukuje pełnych Jokerów.
+
+**11.2:** obudowy do Joker SDR nie wydrukowano ani nie złożono. Okno, otwory ekranu i płytek są z plików autorów; obrys i grubość ekranu, wysokości elementów, miejsce na przewody i wszystkie gniazda to założenia, dlatego eksport końcowy czeka na Twoje pomiary. Spoin po podziale na stół 256 mm nie obciążano ani nie sprawdzano wodą. Dzielenie działa tylko w radiostacji i tylko na szerokość. Model w FreeCAD i plik złożenia STEP pokazują części w całości; kawałki są w plikach pojedynczych części.
 
 **10.0:** płaskich radiostacji z akumulatorem nie wydrukowano, nie złożono ani nie obciążono. Stoją tylko na samoprzylepnych nóżkach. Żebra, słupy śrub i wzory są na profilu, a komora i skrzynka mają ścianki gładkie albo z rowkami. Śruby panelu tylnego siedzą za uszczelką, więc do szczelności potrzebne są podkładki gumowe. Program nie liczy, ile ciepła odda radiator.
 
